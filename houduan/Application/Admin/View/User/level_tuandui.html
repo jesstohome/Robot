@@ -1,0 +1,58 @@
+<include file="Public:header"/>
+<style>
+.main-title-h {margin-bottom: 19px;padding-bottom: 0;line-height: 8px;height: 51px;margin-top: 0;}
+.main-title-h .h1-title {font-size: 16px;font-weight: 600;margin-top: 10px;float: none;}
+.main-title-h span {line-height: 0px;height: 35px;margin: 0;padding: 0 10px;color: #34495E;background-color: transparent;font-size: 24px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title"><a href="{:U('User/level_tuandui')}">团队等级</a></span>
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+					<tr>
+						<th class="">等级名称</th>
+						<th class="">直推有效人数</th>
+						<th class="">团队业绩</th>
+						<th class="">上级别人数</th>
+						<th class="">15代后收益</th>
+						<th class="">操作</th>
+					</tr>
+				</thead>
+				<tbody>
+					<notempty name="list">
+						<volist name="list" id="vo" key="ke">
+							<tr>
+								<td>{$vo.name}</td>
+								<td>{$vo.zt_ren}</td>
+								<td><?php if($vo['id']==1){ echo $vo['yeji']; }else{ echo '-'; } ?></td>
+								<td><?php if($vo['id']!=1){ echo $vo['sjb_ren'].' '.$vo['name2']; }else{ echo '-'; } ?></td>
+								<td>{$vo['dai_bili']*100} %</td>
+								<td><a href="{:U('User/level_tuandui_edit?id='.$vo['id'])}" class="btn btn-primary btn-xs">编辑</a></td>
+							</tr>
+						</volist>
+					<else/>
+						<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+					</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+          	<br />
+		</div>
+	</div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/level_tuandui')}");
+	</script>
+</block>

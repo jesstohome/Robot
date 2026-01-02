@@ -1,0 +1,172 @@
+<include file="Public:header"/>
+<style>
+	.hoh td.item-label,.hoh td.item-note{height:80px;line-height:80px;}
+	.gezibg {padding:5px;width:168px;background:url('/Public/Admin/ecshe_img/imgbg.png');}
+	.form-horizontal .controls {overflow: hidden;padding: 5px 5px 5px 0;height: initial;}
+p {
+    font-size: 14px;
+    line-height: 1.72222;
+    margin: 0 0 4px;
+}
+.form-control, .select2-search input[type="text"]{
+	    height: 43px;
+    border-radius: 4px;
+}
+.form-item .cf{
+	    clear: both;
+}
+.form-horizontal .form-item button {
+    margin-right: 30px;
+    background: clear: both;
+    background: #1BB495;
+    width: 112px;
+    height: 39px;
+   
+}
+.btn {
+    color: #fff;
+    background-color: #2bb397;
+    width: 113px;
+    height: 39px;
+     line-height:28px;
+}
+</style>
+
+<div id="main-content">
+	
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main" style="padding-top:30px;">
+		<div class="main-title-h">
+			<span class="h1-title">APP下载配置</span>
+		</div>
+		<div class="tab-wrap">
+			<div class="tab-content">
+				<form id="form" action="{:U('Config/app')}" method="post" class="form-horizontal" enctype="multipart/form-data">
+					<div id="tab" class="tab-pane in tab">
+						<div class="form-item cf">
+							   <div style="float:left;margin-right: 58px;">
+							   	<div class="controls">
+					<p >图标 :</p>
+					<p>
+						<div id="addpicContainer"> 
+						<!-- 利用multiple="multiple"属性实现添加多图功能 --> 
+						<!-- position: absolute;left: 10px;top: 5px;只针对本用例将input隐至图片底下。--> 
+						<!-- height:0;width:0;z-index: -1;是为了隐藏input，因为Chrome下不能使用display:none，否则无法添加文件 --> 
+						<!-- onclick="getElementById('inputfile').click()" 点击图片时则点击添加文件按钮 -->
+						<notempty name="data.app_logo"> 
+							<!--没有图片显示默认图片--> 
+							<img id="up_img" onclick="getElementById('inputfile').click()" style="cursor:pointer;width:130px;float:left;" title="点击添加图片" alt="点击添加图片" src="/Upload/logo/{$data.app_logo}">
+						<else/>
+							<!--没有图片显示默认图片--> 
+							<img id="up_img" onclick="getElementById('inputfile').click()" style="cursor:pointer;max-width:100px;float:left" title="点击添加图片" alt="点击添加图片" src="__PUBLIC__/Admin/images/addimg.png"> 
+						</notempty>
+						<input type="hidden" id="img" name="app_logo" value="{$data.app_logo}">
+						<input type="file" id="inputfile" style="height:0;width:0;z-index:-1;position:absolute;left:10px;top:5px;" value=""/>
+						
+					<div class="item-note">421px*186px</div>
+						</div>
+					</p>
+                </div>
+								<div class="controls">
+									<p>Android大小 :</p>
+									
+										<input type="text" class="form-control input-10x" style="float: left;"  name="app_and" value="{$data['app_and']}"/><div class="item-note" style=" margin-left: -25px;">M</div>
+									
+									
+								</div>
+								<div class="controls">
+									<p>IOS大小 :</p>
+										<input type="text" class="form-control input-10x" style="float: left;" name="app_ios" value="{$data['app_ios']}" />
+										<div class="item-note" style=" margin-left: -25px;">M</div>
+								
+								</div>
+								<div class="controls">
+									<p>Android下载URL :</p>
+									<p>
+										<select style="width:20%;display:inline-block;" name="app_http" class="form-control  input-10x">
+											<option value="http" <eq name="data['app_http']" value="http">selected</eq>>http://</option>
+											<option value="https" <eq name="data['app_http']" value="https">selected</eq>>https://</option>
+										</select>
+										<input style="float:right;width:78%;margin-left:2%;" type="text" class="form-control input-10x" name="app_url" value="{$data['app_url']}">
+									</p>
+								</div>
+								<div class="controls">
+									<p>IOS下载URL :</p>
+									<p>
+										<select style="width:20%;display:inline-block;" name="app_http2" class="form-control  input-10x">
+											<option value="http" <eq name="data['app_http2']" value="http">selected</eq>>http://</option>
+											<option value="https" <eq name="data['app_http2']" value="https">selected</eq>>https://</option>
+										</select>
+										<input style="float:right;width:78%;margin-left:2%;" type="text" class="form-control input-10x" name="app_url2" value="{$data['app_url2']}">
+									</p>
+								</div>
+								
+								<div class="controls">
+									<p>版本 :</p>
+										<input type="text" class="form-control input-10x" style="float: left;" name="app_banben" value="{$data['app_banben']}" />
+										<div class="item-note" style=" margin-left: -25px;"></div>
+								
+								</div>
+								</div>
+								<tr class="controls">
+									<td class="item-label"></td>
+									<td>
+										<div class="form-item cf">
+											<button class="btn submit-btn ajax-post" target-form="form-horizontal" id="submit" type="submit">提交</button>
+										</div>
+									</td>
+								</tr>
+						</div>
+					</div>
+				</form>
+				<script type="text/javascript">
+					//提交表单
+					$('#submit').click(function () {
+						$('#form').submit();
+					});
+				</script>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	/** 主LOGO上传 **/
+ $(document).ready(function () {
+        //响应文件添加成功事件
+        $("#inputfile").change(function () {
+            //创建FormData对象
+            var data = new FormData();
+            //为FormData对象添加数据
+            $.each($('#inputfile')[0].files, function (i, file) {
+                data.append('upload_file' + i, file);
+            });
+
+            //发送数据
+            $.ajax({
+                url: '/Admin/Config/coinImage2',
+                type: 'POST',
+                data: data,
+                cache: false,
+                contentType: false, //不可缺参数
+                processData: false, //不可缺参数
+                success: function (data) {
+                    if (data) {
+                        $('#up_img').attr("src", '/Upload/logo/' + data);
+                        $('#img').val(data);
+                        $('#up_img').show();
+                    }
+                },
+                error: function () {
+                    alert('上传出错');
+                    $(".loading").hide(); //加载失败移除加载图片
+                }
+            });
+
+        });
+    });
+</script>
+<include file="Public:footer"/>

@@ -1,0 +1,6 @@
+{
+    "require": {
+        "phpmailer/phpmailer": "^6.6",
+        "resend/resend-php": "^0.15.0"
+    }
+}

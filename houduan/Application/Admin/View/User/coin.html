@@ -1,0 +1,292 @@
+<include file="Public:header"/>
+<style>
+	.s-usksd{flex: 1;background: #fff;margin-right: 16px;padding: 0 20px;padding-top: 15px;border-radius: 4px;font-size: 12px;height: 83px;}
+	.s-usksd ul{float: left;line-height: 26px;}
+	.s-usksd ul i{font-style: normal;}
+	.s-usksd ul .l{color: #7592D8;}
+ 	.s-usksd ul .h{color: #E15949;}
+ 	.s-usksd img{float: right;width: 44px;margin-top: 4px;}
+	.box-sow{display: flex;width: 99%;margin: 0 auto;margin-bottom: 14px;}
+	.main {margin-top: 72px;padding-top: 0;}
+	.box-sow .s-usksd:last-of-type{margin-right: 0;}
+	.data-table thead th{text-align: left;}
+	.data-table thead th, .data-table tbody td{text-align: left;}
+	p {font-size: 14px;line-height: 1.72222;margin: 0;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.form-control, .select2-search input[type="text"] {border-radius: 3px;}
+	.sousuow{background: #1BB495;color: #fff;width: 72px;height: 34px;float: right;border: none;border-radius: 3px;margin-left: 9px;}
+	.main {margin-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+		
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">财产管理</span>
+			<div style="float:right;">
+				<button style="background: #1BB495;" class="btn btn-success" url="{:U('User/coinExcel')}" target-form="ids" id="submit" type="submit">导出选中</button>
+			</div>
+		</div>
+		
+		<div class="cf">
+			<div class="search-form fr cf">
+				<div class="sleft">
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+						<!-- 账户类型 -->
+						<select style="width: 160px; float: left; margin-right: 10px;" name="coin_type" class="form-control">
+							<volist name=":C('coin')" id="v">
+                              	<?php if($v['title']!='人民币'){ $djmc=$v['name'].'d'; ?>
+								<option value="{$v['name']}" <?php if($_GET['coin_type']==$v['name']){ echo 'selected="selected"'; } ?> > {$v['js_yw']}</option>
+                      			<option value="{$v['name']}d" <?php if($_GET['coin_type']==$djmc){ echo 'selected="selected"'; } ?> > {$v['js_yw']}冻结</option>
+                      			<?php } ?>
+							</volist>
+						</select>
+						<!-- 账户数值范围 -->
+						<input type="text" name="num_start" class="search-input form-control" value="{$Think.get.num_start}" placeholder="数目起" style="width:180px; float: left; margin-right: 2px;">
+						<select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+                          	<option value="userid" <eq name="Think.get.field" value="email">selected</eq> >会员ID</option>
+							<option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq> >用户名</option>
+						</select>
+						<input type="text" name="name" class="search-input form-control  " value="{$Think.get.name}" placeholder="请输入查询内容" style="">
+						<button class="sousuow">搜索</button>
+						<a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<form id="form" action="{:U('User/coinExcel')}" method="post" class="form-horizontal">
+			<table class="">
+				<thead>
+				<tr>
+					<th class="row-selected row-selected">
+						<input class="check-all" type="checkbox"/>
+					</th>
+					<th class="">会员ID</th>
+					<th class="">用户名</th>
+					<th class="">充值次数</th>
+					<th class="">总充值金额</th>
+					<th class="">提现次数</th>
+					<th class="">总提现金额</th>
+					<th class="">手机号</th>
+					<th class="">机器</th>
+					<th class=""><span style="float:left;margin-top: 2px;">经验值&nbsp;&nbsp;</span>
+					<span style="float:left;">
+							<a style="display:block;height: 9px;line-height: 9px;margin-top: 4px;"  href="{:U('User/coin?type=jyzhi&px=asc')}"><?php if($type=='jyzhi' && $px=='asc'){ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							<a  style="display:block;height: 9px;line-height: 9px;" href="{:U('User/coin?type=jyzhi&px=desc')}"><?php if($type=='jyzhi' && $px=='desc'){ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							</span>
+					</th>
+					<volist name=":C('coin')" id="v">
+                      	<?php if($v['title']!='人民币'){ ?>
+						<th><span style="float:left;margin-top: 2px;">{$v['js_yw']}&nbsp;&nbsp;</span>
+						<span style="float:left;">
+							<a style="display:block;height: 9px;line-height: 9px;margin-top: 4px;"  href="{:U('User/coin?type='.$v['name'].'&px=asc')}"><?php if($type==$v['name'] && $px=='asc'){ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							<a  style="display:block;height: 9px;line-height: 9px;" href="{:U('User/coin?type='.$v['name'].'&px=desc')}"><?php if($type==$v['name'] && $px=='desc'){ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							</span>
+						</th>
+                      	<?php } ?>
+					</volist>
+					<th class="" style="width:20px;">操作管理</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td><input class="ids" type="checkbox" name="id[]" value="{$vo.userid}"/></td>
+							<td>{$vo.userid}</td>
+							<td>{$vo.username}</td>
+							<td>{$vo.cz_count}</td>
+							<td>{$vo.cz_amount}</td>
+							<td>{$vo.tx_count}</td>
+							<td>{$vo.tx_amount}</td>
+							<td>{$vo.mobile}</td>
+							<td>{$vo.kuangji_num}</td>
+							<td>{$vo.jyzhi}</td>
+							<volist name=":C('coin')" id="v">
+                              <?php if($v['title']!='人民币'){ ?>
+								<td><p>可用 : <span style="color:#4B9AF7;">{$vo[$v['name']]}</span></p><p>冻结 : 
+								<span style="color:#F55F47;"><php>echo $vo[$v['name'].'d'] ;</php></span></p>
+									<p>总计 : <span style="color:#000;"><php>echo $vo[$v['name'].'d'] * 1 + $vo[$v['name']] * 1;</php></span></p>
+									<a style="border-radius: 3px;background: #0c84ff;color: #fff;padding: 3px 10px;" href="{:U('User/coinLog?coinname='.$v['name'].'&userid='.$vo['userid'])}">财产统计</a>
+								</td>
+                              <?php } ?>
+							</volist>
+							<td>
+							<a href="{:U('User/chongzhi?type=1&id='.$vo['id'])}" class="btn btn-primary btn-xs">充值</a>&nbsp;
+							<a href="{:U('User/chongzhi?type=2&id='.$vo['id'])}" class="btn btn-primary btn-xs">减少</a>
+							</td>
+						</tr>
+					</volist>
+					<else/>
+					<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+				</notempty>
+				</tbody>
+			</table>
+			</form>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<style>
+	.freeze-tan{
+		position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    background: rgba(0,0,0,0.5);
+	}
+	.freeze-k{
+		    width: 300px;
+    margin: 200px auto;
+    background: #ffffff;
+    border-radius: 5px;
+    overflow: hidden;
+    padding-bottom: 15px;
+	}
+	.freeze-k-h{
+		background: #3abba2;
+    color: #ffffff;
+    padding: 0 20px;
+    height: 40px;
+    line-height: 40px;
+	}
+	.freeze-k-h span{
+		
+	}
+	.freeze-k-h img{
+		    float: right;
+    width: 15px;
+    margin-top: 10px;
+	}
+	.freeze-k-b{
+		    width: 80%;
+    margin: 10px auto;
+	}
+	.freeze-k-b div{
+		    margin-bottom: 5px;
+	}
+	.freeze-k-b select{
+		    background: #f7f7f7;
+	}
+	
+	.freeze-k-n{
+		    width: 80%;
+    margin: 10px auto;
+	}
+	.freeze-k-n div{
+		    margin-bottom: 5px;
+	}
+	.freeze-k-n input{
+		background: #f7f7f7;
+	}
+	.freeze-k-l{
+		width: 80%;
+    margin: 10px auto;
+	}
+	.freeze-k-l span{
+		
+	}
+	.freeze-k-btn{
+		text-align: center;
+	}
+	.freeze-k-btn button{
+		width: 150px;
+    background: #3abba2;
+    height: 40px;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+	}
+</style>
+<div class="freeze-tan" style="display:none;">
+	<form id="form" action="{:U('User/dong_ky')}" method="post" class="form-horizontal">
+	<div class="freeze-k">
+		<div class="freeze-k-h">
+			<span>冻结释放到可用</span> 
+			<img src="/Public/Admin/images/off.png"  class="freeze-off" />
+		</div>
+		<input type="hidden" name="id" id="userid" value="" />
+		<div class="freeze-k-b">
+			<div>选择币种</div>
+			<select name="coin" class="form-control">
+				<option value=""  >选择币种</option>
+				<volist name=":C('coin')" id="v">
+            		 <?php if($v['title']!='人民币'){  ?>
+            		 <?php if($v['name']=='niumc'){ ?>
+            		 <option value="{$v['name']}" >锁仓D</option>
+            		 <?php }else{ ?>
+          			 <?php } } ?>
+          		</volist>
+			</select>
+		</div>
+		<div class="freeze-k-n">
+			<div>释放数量</div>
+			<input type="text" class="form-control" name="num" onkeyup="nu(this)" placeholder="输入数量" />
+		</div>
+		<div class="freeze-k-n">
+			<div>奖励释放数量的比例(%)</div>
+			<input type="text" class="form-control" name="bili" onkeyup="nu(this)" placeholder="输入奖励比例" />
+		</div>
+		<div class="freeze-k-btn">
+			<button  id="submit" type="submit" target-form="form-horizontal">确认</button>
+		</div>
+	</div>
+                </form>
+</div>
+
+<script>
+function nu(obj){
+	obj.value = obj.value.replace(/[^\d.]/g,""); //清除"数字"和"."以外的字符
+	obj.value = obj.value.replace(/^\./g,""); //验证第一个字符是数字
+	obj.value = obj.value.replace(/\.{2,}/g,"."); //只保留第一个, 清除多余的
+	obj.value = obj.value.replace(".","$#$").replace(/\./g,"").replace("$#$",".");
+	obj.value = obj.value.replace(/^(\-)*(\d+)\.(\d\d\d\d\d\d\d\d).*$/,'$1$2.$3'); //只能输入两个小数  几个\d保留几位小数
+    if(obj.value > 10000000000000){
+    	obj.value = 10000000000000;
+    }
+	$('.duihuan_niumc').text((parseFloat(obj.value) * parseFloat($('.exchange_niumc').html())).toFixed(4) )
+}   
+</script>
+<script>
+//提交表单
+    $('#submit').click(function () {
+        $('#form').submit();
+    });
+	function exchange(id){
+		$('#userid').val(id);
+		$('.freeze-tan').show();
+	}
+	$('.freeze-off').click(function(){
+		$('.freeze-tan').hide();
+	})
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/coin')}");
+	</script>
+</block>

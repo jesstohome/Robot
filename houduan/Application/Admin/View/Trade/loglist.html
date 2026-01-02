@@ -1,0 +1,275 @@
+<include file="Public:header"/>
+<style>
+	.popup-tan {position: fixed;top: 0;width: 100%;height: 100%;display: none;background: rgba(0,0,0,0.5);z-index: 99999;}
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+  <style>
+      .layui-table .minse{
+    	text-align: center;
+    }
+    .addimg{
+    	position: fixed;
+    	width: 100%;
+    	height: 100%;
+    	top: 0;
+    	left: 0;
+    	text-align: center;
+    	display: none;
+    	background: rgba(0,0,0,.5);
+    	z-index: 999;
+    }
+     .addimg img{
+     	width: 300px;
+     	margin: 150px 0;
+     }
+  </style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">法币交易记录</span>
+		</div>
+		<div class="cf">
+			<div class="search-form fr cf" style="padding-top: 5px;">
+				<div class="sleft">
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+                        <script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+                        <input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+                        <input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						</select>
+						<select style="width: 110px; float: left; margin-right: 10px;" name="market" class="form-control">
+							<option value="" >全部市场</option>
+							<volist name="marketlist" id="vox">
+								<option value="{$vox['name']}" <?php if(@$_GET['market']==$vox['name']){ echo 'selected'; } ?> >{$vox['name2']}</option>
+							</volist>
+						</select>
+						<select style=" width: 100px; float: left; margin-right: 10px;" name="status" class="form-control">
+							<option value="" >全部状态</option>
+							<option value="1" <eq name="Think.get.status" value="1">selected</eq> >代打款</option>
+							<option value="2" <eq name="Think.get.status" value="2">selected</eq> >代收款</option>
+							<option value="3" <eq name="Think.get.status" value="3">selected</eq> >已完成</option>
+							<option value="4" <eq name="Think.get.status" value="4">selected</eq> >已取消</option>
+						</select>
+						<select style=" width: 100px; float: left; margin-right: 10px;" name="user_type" class="form-control">
+							<option value="1" <eq name="Think.get.user_type" value="1">selected</eq> >买家</option>
+							<option value="2" <eq name="Think.get.user_type" value="2">selected</eq> >卖家</option>
+						</select>
+						<select style=" width: 100px; float: left; margin-right: 10px;" name="field" class="form-control">
+							<option value="userid" <eq name="Think.get.field" value="userid">selected</eq> >会员ID</option>
+							<option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq> >手机号</option>
+						</select>
+						<input type="text" name="name" class="search-input form-control  " value="{$Think.get.name}" placeholder="请输入查询内容" style="">
+						<a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+				<tr>
+					<th class="">订单号</th>
+					<th class="">市场</th>
+					<th class="">买家ID</th>
+					<th class="">买家手机号</th>
+					<th class="">卖家ID</th>
+					<th class="">卖家手机号</th>
+					<th class="">单价</th>
+					<th class="">数量</th>
+					<th class="">金额</th>
+					<th class="">手续费</th>
+					<th class="">扣经验值</th>
+					<th class="">状态</th>
+					<th class="">付款凭证</th>
+					<th class="">订单时间</th>
+					<th class="">投诉</th>
+					<th class="">操作管理</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td>{$vo.order_no}</td>
+							<td>{$vo.market}</td>
+							<td>{$vo.userid}</td>
+							<td>{$vo.mobile}</td>
+							<td>{$vo.peerid}</td>
+							<td>{$vo.mc_mobile}</td>
+							<td>{$vo['price']*1} {$vo['coin_2']}</td>
+							<td>{$vo['num']} {$vo.coin_1}</td>
+							<td>{$vo['money']*1} {$vo.coin_2}</td>
+							<td>{$vo['fee']} {$vo.coin_1}</td>
+							<td>{$vo['jyzhi']}</td>
+							<td>{$vo['sta_mas']}</td>
+							<td>
+								<?php if($vo['img']){ ?>
+								<img  onclick="adimg(this)" style="height:50px;" src="/Upload/fukuan/{$vo['img']}" />
+								<?php } ?>
+							</td>
+							<td>{$vo.time_add|addtime}</td>
+							<td>
+								<?php if($vo['sta_su_mr']==1){ ?>
+								买家投诉：{$vo['mas_su_mr']}<br />投诉时间：<?php echo date("Y-m-d H:i:s",$vo['time_su_mr']); ?>
+								<?php } ?>
+								<br />
+								<?php if($vo['sta_su_mc']==1){ ?>
+								卖家投诉：{$vo['mas_su_mc']}<br />投诉时间：<?php echo date("Y-m-d H:i:s",$vo['time_su_mc']); ?>
+								<?php } ?>
+							</td>
+							<td>
+								<a href="{:U('Trade/orderinfo?id='.$vo['id'])}" class="btn btn-primary btn-xs">
+									<img style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="详情" src="/Public/Admin/images/c-ic3.png"/>
+								</a>
+								<?php if($vo['sta_zf']==1 || $vo['sta_zf']==2){ ?>
+									<img onclick="status_no({$vo['id']})" style="width:22px;margin-bottom:3px;margin-right:4px;" title="取消" src="/Public/Admin/images/end.png"/>
+									<img onclick="status_ok({$vo['id']})" style="width:22px;margin-bottom:3px;margin-right:4px;" title="完成" src="/Public/Admin/images/start.png"/>
+								<?php } ?>
+							</td>
+						</tr>
+					</volist>
+					<else/>
+					<td colspan="12" class="text-center">Oh! 暂时还没有内容!</td>
+				</notempty>
+				</tbody>
+			</table>
+
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="addimg">
+	<img src="" alt="" />
+</div>
+<script type="text/javascript">
+function adimg(zj){
+	
+	$('.addimg').children('img').attr('src',$(zj).attr('src'));
+	$('.addimg').show();
+}
+$('.addimg').click(function(){
+	$('.addimg').hide()
+})
+function status_no(id){
+  	layer.open({
+      	content: '您确认要取消订单吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Trade/trade_no")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+function status_ok(id){
+  	layer.open({
+      	content: '您确认要完成订单吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Trade/trade_ok")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+
+	$('body').on('click','.sell_but',function(){
+		var a = $('.sell').val();
+		$('.content_s').html(a);
+	})
+	$('body').on('click','.buy_but',function(){
+		var a = $('.buy').val();
+		$('.content_s').html(a);
+	})
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+	$(".page > div").children("a").each(function(){
+		var ahref = $(this).attr('href');
+		var ahrefarr = ahref.split("/");
+		var ahlength = ahrefarr.length;
+		if(ahrefarr[ahlength-2]=="p"){
+			var jiewei = ahrefarr[ahlength-1].split(".");
+			var page = jiewei[0];
+		}
+		ahrefarr.splice(ahlength-2,2);
+		var newhref = "";
+		for(var i=0;i<ahrefarr.length;i++){
+			if(i>0 && i<3){
+				newhref = newhref + "/" + ahrefarr[i];
+			}
+			if(i==3){
+				newhref = newhref + "/" + ahrefarr[i] + ".html?";
+			}
+			if(i>=4){
+				if(i%2==0){
+					newhref = newhref + "&" + ahrefarr[i];
+				}else{
+					newhref = newhref + "=" + ahrefarr[i];
+				}
+			}
+		}
+		newhref = newhref+"&p="+page;
+		$(this).attr("href",newhref);
+	});
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Trade/loglist')}");
+	</script>
+</block>

@@ -1,0 +1,75 @@
+<include file="Public:header"/>
+<style>
+	.hoh td.item-label,.hoh td.item-note{
+		height:80px;line-height:80px;
+	}
+	.gezibg {
+		padding:5px;width:168px;background:url('/Public/Admin/ecshe_img/imgbg.png');
+	}
+</style>
+
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main" style="padding-top:30px;">
+			<div class="main-title-h">
+			<span class="h1-title">话费充值设置</span>
+		</div>
+			<div class="tab-wrap">
+			<div class="tab-content">
+				<form id="form" action="{:U('Chong/index')}" method="post" class="form-horizontal" enctype="multipart/form-data">
+					<div id="tab" class="tab-pane in tab">
+						<div class="form-item cf">
+							<table>
+								<tr class="controls">
+									<td class="item-label">状态 :</td>
+									<td>
+										<select name="status" style="display:inline-block;" class="form-control input-10x">
+											<option value="0" <eq name="info.status" value="0">selected</eq>>关闭</option>
+											<option value="1" <eq name="info.status" value="1">selected</eq>>开启</option>
+										</select>
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls" style="border-bottom:#ccc solid 1px;">
+									<td class="item-label">任意手机号充值 :</td>
+									<td>
+										<select name="sta_mobile" style="display:inline-block;" class="form-control input-10x">
+											<option value="0" <eq name="info.sta_mobile" value="0">selected</eq>>关闭</option>
+											<option value="1" <eq name="info.sta_mobile" value="1">selected</eq>>开启</option>
+										</select>
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">充值金额 :</td>
+									<td><input type="text" class="form-control input-10x" name="money_list" value="{$info['money_list']}" /></td>
+									<td class="item-note">金额用 | 隔开</td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label"></td>
+									<td>
+										<div class="form-item cf">
+											<button class="btn submit-btn ajax-post" target-form="form-horizontal" id="submit" type="submit">提交</button>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</form>
+				<script type="text/javascript">
+					//提交表单
+					$('#submit').click(function () {
+						$('#form').submit();
+					});
+				</script>
+			</div>
+		</div>
+		</div>
+</div>
+
+
+<include file="Public:footer"/>

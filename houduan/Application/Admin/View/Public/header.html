@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<title>后台 | 管理中心</title>
+	<!-- Loading Bootstrap -->
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/Admin/css/vendor/bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/Admin/css/base.css" media="all">
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/Admin/css/common.css" media="all">
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/Admin/css/module.css">
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/Admin/css/style.css" media="all">
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/Admin/css/default_color.css" media="all">
+	<script type="text/javascript" src="__PUBLIC__/Admin/js/jquery.min.js"></script>
+	<script type="text/javascript" src="__PUBLIC__/layer/layer.js"></script>
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/Admin/css/flat-ui.css">
+	<script src="__PUBLIC__/Admin/js/flat-ui.min.js"></script>
+	<script src="__PUBLIC__/Admin/js/application.js"></script>
+	<style>
+		.glyphicon-home:before{content: initial;}
+		.navbar-inverse .navbar-nav > .active > a, .navbar-inverse .navbar-nav > .active > a:hover, .navbar-inverse .navbar-nav > .active > a:focus {color: #fff;background-color: #1BB495;}
+		.navbar-nav > .active > a {font-size: 16px;padding: 6px 25px;line-height: 35px;margin-top: 10px;margin-left: 11px;border-radius: 3px;}
+		.navbar-brand{padding-left: 15px;}
+		.navbar-inverse {float: left;width: 100%;}
+		.to-qingc{background: #1bb495;color: #fff;padding: 4px 10px;border-radius: 3px;font-size: 13px;	margin-top: -3px;cursor: pointer;}
+		.to-pisd{background: #f74242;color: #fff;padding: 4px 10px;border-radius: 3px;font-size: 13px;	margin-top: -3px;cursor: pointer;}
+		.i-54 {background: #F48E2A;width: 31px;height: 31px;color: #fff;border-radius: 50%;display: inline-block;float: left;margin-right: 10px;margin-top: -2px;font-style: normal;text-align: center;line-height: 26px;font-size: 18px;}
+		.navbar-rights {float: right;margin-top: 18px;}
+		.navbar-collapse {padding-left: 4px;}
+		.open .dropdown-toggle, .open:hover .dropdown-toggle{border-color:0!important;background-color:0!important; box-shadow:none; }
+	</style>
+</head>
+<body>
+<div class="navbar navbar-inverse" role="navigation">
+	<div class="navbar-collapse collapse">
+		<ul class="nav navbar-nav">
+			<!-- 主导航 -->
+			<volist name="__MENU__.main" id="menu">
+				<li <eq name="menu.class" value="current">class="active"</eq> > 
+					<a href="{$menu.url|U}">
+						<empty name="menu.ico_name">
+							<span class="glyphicon glyphicon-star" aria-hidden="true"></span>
+						<else/>
+							<span class="glyphicon glyphicon-{$menu.ico_name}" aria-hidden="true"></span>
+						</empty>
+						<eq name="menu.class" value="current">
+						<?php if($menu['title']=='首页'){ ?><img style="width:20px;" src="__PUBLIC__/Admin/images/sysy.png"/> <?php } ?>
+						</eq>
+						<neq name="menu.class" value="current">
+						<?php if($menu['title']=='首页'){ ?><img style="width:20px;" src="__PUBLIC__/Admin/images/sysy2.png"/> <?php } ?>
+						</neq>
+						<eq name="menu.class" value="current">
+						<?php if($menu['title']=='财务'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/cw.png"/> <?php } ?>
+						</eq>
+						<neq name="menu.class" value="current">
+						<?php if($menu['title']=='财务'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/cw1.png"/> <?php } ?>
+						</neq>
+						<eq name="menu.class" value="current">
+						<?php if($menu['title']=='交易'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/trade.png"/> <?php } ?>
+						</eq>
+						<neq name="menu.class" value="current">
+						<?php if($menu['title']=='交易'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/trade1.png"/> <?php } ?>
+						</neq>
+						<eq name="menu.class" value="current">
+						<?php if($menu['title']=='矿机'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/kji.png"/> <?php } ?>
+						</eq>
+						<neq name="menu.class" value="current">
+						<?php if($menu['title']=='矿机'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/kji1.png"/> <?php } ?>
+						</neq>
+						<eq name="menu.class" value="current">
+						<?php if($menu['title']=='LVLC'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/lvlc_1.png"/> <?php } ?>
+						</eq>
+						<neq name="menu.class" value="current">
+						<?php if($menu['title']=='LVLC'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/lvlc_2.png"/> <?php } ?>
+						</neq>
+						<eq name="menu.class" value="current">
+						<?php if($menu['title']=='虚拟币'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/xnb1.png"/> <?php } ?>
+						</eq>
+						<neq name="menu.class" value="current">
+						<?php if($menu['title']=='虚拟币'){ ?><img style="width:20px;margin-top: -4px;" src="__PUBLIC__/Admin/menu/xnb.png"/> <?php } ?>
+						</neq>
+						{$menu.title} 
+					</a>
+				</li>
+			</volist>
+		</ul>
+		<ul class="nav navbar-nav navbar-rights" style="margin-right:10px;">
+			<li class="dropdown">
+				<p href="#" class="dropdown-toggle" data-toggle="dropdown">
+				  <i class="i-54"><?php echo substr(session('admin_username'),0,1) ?></i>	 {:session('admin_username')}
+				</p>
+			</li>
+			<li class="center">
+				<p class="to-qingc" onclick="qingchu()" >
+				    清除缓存
+				</p>
+			</li>
+			<li>
+				<p class="to-pisd" class="dropdown-toggle" onclick="tuichu()" >
+			    	安全退出
+				</p>
+			</li>
+		</ul>
+	</div>
+</div>
+<!-- 边栏 -->
+<div class="sidebar">
+	<div style="color: #fff; font-size: 20px;margin-bottom: 19px;text-align: center;">
+			{$ht_web_title}
+	</div>
+	<!-- 子导航 -->
+	<block name="sidebar">
+		<div id="subnav" class="subnav" style="min-height: 100%;overflow-x: hidden;overflow-y: auto;">
+			<notempty name="_extra_menu">
+				{// 动态扩展菜单 //} {:extra_menu($_extra_menu,$__MENU__)}
+			</notempty>
+			<volist name="__MENU__.child" id="sub_menu">
+				<!-- 子导航 -->
+				<notempty name="sub_menu">
+					<notempty name="key"><h3><i class="icon icon-unfold <?php if($key=='币安K线图'){ echo 'k-xian';}else if($key=='执行文件'){ echo 'zhi-xing';}else if($key=='用户'){ echo 'yonghu';}else if($key=='管理员管理'){ echo 'guanliyuan';}else if($key=='图谱'){ echo 'tupu';} ?>"></i>{$key}</h3></notempty>
+					<ul class="side-sub-menu">
+						<volist name="sub_menu" id="menu">
+							<li>
+								<a class="item" href="{$menu.url|U}">
+								<!--	<empty name="menu.ico_name">1
+										<span class="glyphicon glyphicon-share-alt" aria-hidden="true"></span>
+										<else/>
+										<span class="glyphicon glyphicon-{$menu.ico_name}" aria-hidden="true"></span>
+									</empty>-->
+									<?php if($menu['title']=='后台首页'){
+										if($sy_class=='index'){
+										?>
+										<?php }else{ ?>
+										<?php
+									}} ?>
+									<?php if($menu['title']=='币种统计'){
+										if($sy_class=='bizhong'){
+										?>
+										<?php }else{ ?>
+										<?php
+									}} ?>
+									<?php if($menu['title']=='市场统计'){
+										if($sy_class=='shichang'){
+										?>
+										<img style="width:15px;" src="__PUBLIC__/Admin/images/shic.png"/>
+										<?php }else{ ?>
+										<img style="width:15px;" src="__PUBLIC__/Admin/images/shic.png"/>
+										<?php
+									}} ?>
+									{$menu.title}
+								</a>
+							</li>
+						</volist>
+					</ul>
+				</notempty>
+				<!-- /子导航 -->
+			</volist>
+		</div>
+	</block>
+	<!-- /子导航 -->
+</div>
+<!-- /边栏 -->
+<script>
+	
+		function qingchu(){
+			window.location.href = "{:U('Tools/delcache')}";
+		}
+		function tuichu(){
+			window.location.href = "{:U('AdmiRniooTstration/loginout')}";
+		}
+</script>
+<eq name="versionUp" value="1">
+	<script type="text/javascript" charset="utf-8">
+		/**顶部警告栏*/
+		var top_alert = $('#top-alerta');
+		top_alert.find('.close').on('click', function () {
+			top_alert.removeClass('block').slideUp(200);
+			// content.animate({paddingTop:'-=55'},200);
+		});
+	</script>
+</eq>

@@ -1,0 +1,158 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">代理单独执行收入
+				 <!--<a class="btn btn-success " href="{:U('user_add')}">新 增</a>-->
+			</span>
+		</div>
+		<div class="cf" style="float:left">
+			<div class="search-form fr cf">
+				<div class="sleft" >
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+                        <!-- 时间筛选 -->
+						<!--<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>-->
+						<!--<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">-->
+						<!--<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">-->
+						<!--<select style="width: 150px;float:left;margin-right:10px;  border-radius: 3px;" name="level_user" class="form-control">-->
+						<!--	<option value="" >个人等级</option>-->
+						<!--	<volist name="leveluser" id="vo3">-->
+						<!--		<option value="{$vo3['id']}" <eq name="Think.get.level_user" value="$vo3['id']">selected</eq>> {$vo3['name']} </option>-->
+						<!--	</volist>-->
+						<!--</select>-->
+					
+						<!--<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="mobile" value="{:I('get.mobile')}" placeholder="手机号码" >-->
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="id" value="{:I('get.id')}" placeholder="用户ID" >
+						<!--<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="username" value="{:I('get.username')}" placeholder="用户名称" >-->
+						<!--<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="invit" value="{:I('get.invit')}" placeholder="邀请码">-->
+						<!--<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="zt_mobile" value="{:I('get.zt_mobile')}" placeholder="推荐人手机号">-->
+						<!--<select style="width: 150px;float:left;margin-right:10px;  border-radius: 3px;" name="field" class="form-control">-->
+						<!--		<option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq> >手机号码</option>-->
+						<!--	    <option value="id" <empty name="Think.get.field">selected</empty> >用户ID</option>-->
+						<!--	    <option value="username" <eq name="Think.get.field" value="username">selected</eq> >用户名称</option>-->
+						<!--        <option value="invit" <eq name="Think.get.field" value="invit">selected</eq> >邀请码</option>-->
+						<!--	    <option value="zt_mobile" <eq name="Think.get.field" value="zt_mobile">selected</eq> >推荐人手机号</option>-->
+						<!--	    <option value="r_nums" <eq name="Think.get.field" value="r_nums">selected</eq> >直推人数</option>-->
+						<!--	    <option value="xq_nums" <eq name="Think.get.field" value="xq_nums">selected</eq> >团队人数</option>-->
+						<!--	<volist name="coincoin" id="vo2">-->
+						<!--		<option value="{$vo2['name']}" <eq name="Think.get.field" value="$vo2['name']">selected</eq>> {$vo2['js_yw']} 地址</option>-->
+						<!--	</volist>-->
+						<!--</select>-->
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<!--<input type="text" name="name" style=" border-radius: 3px; width:400px;" class="search-input form-control" value="{$Think.get.name}" placeholder="请输入查询内容" style="">-->
+						<a class="sch-btn" href="javascript:;" id="search" style="padding-left:50px"> <i class="btn-search"></i> <button style="background: #1BB495;" class="btn btn-success">执行</button></a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+	    <form id="form" method="post" class="form-horizontal">
+	       
+	        	<div class="page">
+				<div>{$page}</div>
+					</form>
+			</div>
+		    <div class="form-horizontal">
+		    <textarea rows="2" cols="20" style="width:800px;height:200px">
+                       {$str} 
+            </textarea>
+            </div>
+		</div>
+		
+	</div>
+	
+</div>
+<script type="text/javascript">
+function status_del(id){
+  	layer.open({
+      	content: '确认要删除吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Level/user_del")}',
+				data:{'id':id,type:1},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+	$(".page > div").children("a").each(function(){
+		var ahref = $(this).attr('href');
+		var ahrefarr = ahref.split("/");
+		var ahlength = ahrefarr.length;
+		if(ahrefarr[ahlength-2]=="p"){
+			var jiewei = ahrefarr[ahlength-1].split(".");
+			var page = jiewei[0];
+		}
+		ahrefarr.splice(ahlength-2,2);
+		var newhref = "";
+		for(var i=0;i<ahrefarr.length;i++){
+			if(i>0 && i<3){
+				newhref = newhref + "/" + ahrefarr[i];
+			}
+			if(i==3){
+				newhref = newhref + "/" + ahrefarr[i] + ".html?";
+			}
+			if(i>=4){
+				if(i%2==0){
+					newhref = newhref + "&" + ahrefarr[i];
+				}else{
+					newhref = newhref + "=" + ahrefarr[i];
+				}
+			}
+		}
+		newhref = newhref+"&p="+page;
+		$(this).attr("href",newhref);
+	});
+	
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Trade/trade')}");
+	</script>
+</block>

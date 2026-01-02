@@ -1,0 +1,131 @@
+<include file="Public:header"/>
+<style>
+	.hoh td.item-label,.hoh td.item-note{
+		height:80px;line-height:80px;
+	}
+	.gezibg {
+		padding:5px;width:168px;background:url('/Public/Admin/ecshe_img/imgbg.png');
+	}
+</style>
+
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main" style="padding-top:30px;">
+		<div class="main-title-h">
+			<span class="h1-title">市场设置</span>
+		</div>
+		<div class="tab-wrap">
+			<div class="tab-content">
+				<form id="form" action="{:U('Trade/trade_set')}" method="post" class="form-horizontal" enctype="multipart/form-data">
+					<div id="tab" class="tab-pane in tab">
+						<div class="form-item cf">
+							<table>
+								<tr class="controls">
+									<td class="item-label">市场分区 :</td>
+									<td><input type="text" class="form-control input-10x" name="fenqu" value="{$data['fenqu']}" /></td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">默认市场 :</td>
+									<td>
+										<select style="width: 110px; float: left; margin-right: 10px;" name="market" class="form-control">
+											<volist name="market" id="vox">
+												<option value="{$vox['name']}" <?php if($data['market']==$vox['name']){ echo 'selected'; } ?> >{$vox['name2']}</option>
+											</volist>
+										</select>
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">法币L0会员交易 :</td>
+									<td>
+										<select style="width: 110px; float: left; margin-right: 10px;" name="sta_fabi" class="form-control">
+											<option value="0" >关闭</option>
+											<option value="1" <?php if($data['sta_fabi']==1){ echo 'selected'; } ?> >开启</option>
+										</select>
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">开启商家扣除{$data['coin']} :</td>
+									<td>
+										<select style="width: 110px; float: left; margin-right: 10px;" name="kc_sta" class="form-control">
+											<option value="0" >关闭</option>
+											<option value="1" <?php if($data['kc_sta']==1){ echo 'selected'; } ?> >开启</option>
+										</select>
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">开启商家扣除币种 :</td>
+									<td>
+										<select style="width: 110px; float: left; margin-right: 10px;" name="kc_coin" class="form-control">
+											<volist name="coin" id="cc">
+												<option value="{$cc['name']}" <?php if($data['kc_coin']==$cc['name']){ echo 'selected'; } ?> >{$cc['title']}</option>
+											</volist>
+										</select>
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">开启商家扣除 :</td>
+									<td><input type="text" class="form-control input-10x" name="kc_usdt" value="{$data['kc_usdt']*1}" /></td>
+									<td class="item-note">{$data['coin']}</td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">挂卖单最小交易数量 :</td>
+									<td><input type="text" class="form-control input-10x" name="sell_min" value="{$data['sell_min']*1}" /></td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">挂买单最小交易数量 :</td>
+									<td><input type="text" class="form-control input-10x" name="buy_min" value="{$data['buy_min']*1}" /></td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">买方确认打款倒计时 :</td>
+									<td><input type="text" class="form-control input-10x" name="time_fk" value="{$data['time_fk']}" /></td>
+									<td class="item-note">分钟</td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">卖方确认释放币倒计时 :</td>
+									<td><input type="text" class="form-control input-10x" name="time_sk" value="{$data['time_sk']}" /></td>
+									<td class="item-note">分钟</td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">法币CNY币对买入短信提醒 :</td>
+									<td><input type="text" class="form-control input-10x" name="duanxin_mr" value="{$data['duanxin_mr']}" /></td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">法币CNY币对卖出短信提醒 :</td>
+									<td><input type="text" class="form-control input-10x" name="duanxin_mc" value="{$data['duanxin_mc']}" /></td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label"></td>
+									<td>
+										<div class="form-item cf">
+											<button class="btn submit-btn ajax-post" target-form="form-horizontal" id="submit" type="submit">提交</button>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</form>
+				<script type="text/javascript">
+					//提交表单
+					$('#submit').click(function () {
+						$('#form').submit();
+					});
+				</script>
+			</div>
+		</div>
+	</div>
+</div>
+	
+<include file="Public:footer"/>

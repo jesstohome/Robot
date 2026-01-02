@@ -1,0 +1,77 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title"><a href="{:U('Index/index_day')}">每日统计</a></span>
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+					<tr>
+	                    <th class="">日期</th>
+	                    <th class="">注册总人数</th>
+	                    <th class="">注册人数</th>
+	                    <th width="">充值USDT</th>
+	                    <th width="">提取USDT</th>
+	                    <th width="">矿机消耗USDT</th>
+	                    <th width="">矿机反币chia</th>
+	                    <th width="">chia/USDT卖出总量</th>
+	                    <th width="">chia/USDT手续费收入总量</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+	                    <td class="">{$arr['addtime']}</td>
+	                    <td class="">{$arr['reg_sum']}</td>
+	                    <td class="">{$arr['reg_sum_day']}</td>
+	                    <td width="">{$arr['usdt_ljzr']}</td>
+	                    <td width="">{$arr['usdt_ljzc']}</td>
+	                    <td width="">{$arr['usdt_xhao']}</td>
+	                    <td width="">{$arr['uti_add']}</td>
+	                    <td width="">{$arr['num_mc']}</td>
+	                    <td width="">{$arr['num_fee']}</td>
+	                </tr>
+					<volist name="list" id="vo">
+	                <tr>
+	                    <td class="">{$vo['addtime']}</td>
+	                    <td class="">{$vo['reg_sum']}</td>
+	                    <td class="">{$vo['reg_sum_day']}</td>
+	                    <td width="">{$vo['usdt_ljzr']}</td>
+	                    <td width="">{$vo['usdt_ljzc']}</td>
+	                    <td width="">{$vo['usdt_xhao']}</td>
+	                    <td width="">{$vo['uti_add']}</td>
+	                    <td width="">{$vo['num_mc']}</td>
+	                    <td width="">{$vo['num_fee']}</td>
+	                </tr>
+	                </volist>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+          	<br />
+		</div>
+	</div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Trade/index_tongji')}");
+	</script>
+</block>

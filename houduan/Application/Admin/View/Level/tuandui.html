@@ -1,0 +1,134 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">代理等级
+				 <a class="btn btn-success " href="{:U('tuandui_add')}">新 增</a>
+			</span>
+		</div>
+		<div class="data-table table-striped">
+		<form id="form" method="post" class="form-horizontal">
+			<table class="">
+				<thead>
+				<tr>
+					<!--<th class="">图标</th>-->
+					<th class="">等级名称</th>
+					<th class="">升级所需经验值</th>
+					<!--<th class="">团队矿力</th>-->
+					<!--<th class="">直推有效人数(送矿机)</th>-->
+					<!--<th class="">赠送矿机</th>-->
+					<!--<th class="">手续费平均分红</th>-->
+					<th class="">操作</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<!--<td><img src="/Upload/logo/{$vo.img}" style="width:30px;" /></td>-->
+							<td>{$vo.name}</td>
+							<td>{$vo.jyz}</td>
+							<!--<td>{$vo.ww_td}</td>-->
+							<!--<td>{$vo.zt_ren}</td>-->
+							<!--<td>{$vo.zs_kj_name}</td>-->
+							<!--<td>{$vo['ptfee_fhong']*100} %</td>-->
+							<td>
+								<?php if($vo['id']>1){ ?>
+								<a href="{:U('tuandui_edit?id='.$vo['id'])}" class="btn btn-primary btn-xs"><img style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="编辑" src="/Public/Admin/images/c-ic3.png"/> </a>
+								<img onclick="status_del({$vo['id']})" style="width: 22px;margin-bottom:3px;margin-right: 4px;" title="删除" src="/Public/Admin/images/end.png"/>
+								<?php } ?>
+							</td>
+						</tr>
+					</volist>
+
+					<else/>
+					<td colspan="14" class="text-center">Oh! 暂时还没有内容!</td>
+				</notempty>
+				</tbody>
+			</table>
+		</form>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+function status_del(id){
+  	layer.open({
+      	content: '确认要删除吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Level/tuandui_del")}',
+				data:{'id':id,type:1},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+	$(".page > div").children("a").each(function(){
+		var ahref = $(this).attr('href');
+		var ahrefarr = ahref.split("/");
+		var ahlength = ahrefarr.length;
+		if(ahrefarr[ahlength-2]=="p"){
+			var jiewei = ahrefarr[ahlength-1].split(".");
+			var page = jiewei[0];
+		}
+		ahrefarr.splice(ahlength-2,2);
+		var newhref = "";
+		for(var i=0;i<ahrefarr.length;i++){
+			if(i>0 && i<3){
+				newhref = newhref + "/" + ahrefarr[i];
+			}
+			if(i==3){
+				newhref = newhref + "/" + ahrefarr[i] + ".html?";
+			}
+			if(i>=4){
+				if(i%2==0){
+					newhref = newhref + "&" + ahrefarr[i];
+				}else{
+					newhref = newhref + "=" + ahrefarr[i];
+				}
+			}
+		}
+		newhref = newhref+"&p="+page;
+		$(this).attr("href",newhref);
+	});
+	
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Trade/tuandui')}");
+	</script>
+</block>

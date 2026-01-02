@@ -1,0 +1,75 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title"><a href="{:U('Article/adver')}">广告管理</a></span>
+		</div>
+		<div class="cf">
+			<div class="fl">
+				<a class="btn btn-success " href="{:U('Article/adverEdit')}">新 增</a>
+				<button class="btn ajax-post btn-info " url="{:U('Article/adverStatus',array('type'=>'resume'))}" target-form="ids">启 用</button>
+				<button class="btn ajax-post btn-warning " url="{:U('Article/adverStatus',array('type'=>'forbid'))}" target-form="ids">禁 用</button>
+				<button class="btn ajax-post confirm btn-danger " url="{:U('Article/adverStatus',array('type'=>'del'))}" target-form="ids">删 除</button>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+				<tr>
+					<th class="row-selected row-selected"><input class="check-all" type="checkbox"/></th>
+					<th class="">ID</th>
+					<th class="">图片标题</th>
+					<th class="">图片</th>
+					<th class="">排序</th>
+					<th class="">状态</th>
+					<th class="">操作</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td><input class="ids" type="checkbox" name="id[]" value="{$vo.id}"/></td>
+							<td>{$vo.id}</td>
+							<td>{$vo.name}</td>
+							<td><img src="__UPLOAD__/ad/{$vo.img}" height="50px" style="background-color:#000;" /></td>
+							<td>{$vo.sort}</td>
+							<td><eq name="vo.status" value="1">可用<else/>禁用</eq></td>
+							<td>
+								<a href="{:U('Article/adverEdit?id='.$vo['id'])}" class="btn btn-primary btn-xs"><img style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="编辑" src="/Public/Admin/images/c-ic3.png"/></a>
+							</td>
+						</tr>
+					</volist>
+					<else/>
+					<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+				</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div><br />
+			</div>
+		</div>
+	</div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Article/adver')}");
+	</script>
+</block>

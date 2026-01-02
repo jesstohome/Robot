@@ -1,0 +1,124 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">站内信
+				 <!--<a class="btn btn-success " href="{:U('user_add')}">新 增</a>-->
+			</span>
+		</div>
+		<div class="cf" style="float:left">
+			<div class="search-form fr cf">
+				<div class="sleft" >
+					
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+	    <form id="form" method="post" class="form-horizontal">
+	       
+	        
+		    <div class="form-horizontal">
+		    <textarea rows="2" cols="20" style="width:800px;height:200px" name="text">
+                        {$str}
+            </textarea>
+            </div>
+            <a class="sch-btn" href="javascript:;"  style="padding-left:50px"> <i class="btn-search"></i> <button style="background: #1BB495;" class="btn btn-success">发送</button></a>
+		</div>
+		</form>
+	</div>
+	
+</div>
+<script type="text/javascript">
+function status_del(id){
+  	layer.open({
+      	content: '确认要删除吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Level/user_del")}',
+				data:{'id':id,type:1},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+	$(".page > div").children("a").each(function(){
+		var ahref = $(this).attr('href');
+		var ahrefarr = ahref.split("/");
+		var ahlength = ahrefarr.length;
+		if(ahrefarr[ahlength-2]=="p"){
+			var jiewei = ahrefarr[ahlength-1].split(".");
+			var page = jiewei[0];
+		}
+		ahrefarr.splice(ahlength-2,2);
+		var newhref = "";
+		for(var i=0;i<ahrefarr.length;i++){
+			if(i>0 && i<3){
+				newhref = newhref + "/" + ahrefarr[i];
+			}
+			if(i==3){
+				newhref = newhref + "/" + ahrefarr[i] + ".html?";
+			}
+			if(i>=4){
+				if(i%2==0){
+					newhref = newhref + "&" + ahrefarr[i];
+				}else{
+					newhref = newhref + "=" + ahrefarr[i];
+				}
+			}
+		}
+		newhref = newhref+"&p="+page;
+		$(this).attr("href",newhref);
+	});
+	
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Trade/trade')}");
+	</script>
+</block>

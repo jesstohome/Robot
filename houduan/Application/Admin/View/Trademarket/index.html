@@ -1,0 +1,202 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">交易市场
+				 <a class="btn btn-success " href="{:U('index_add')}">新 增</a>
+			</span>
+		</div>
+		<div class="data-table table-striped">
+		<form id="form" method="post" class="form-horizontal">
+			<table class="">
+				<thead>
+				<tr>
+					<th class="">市场名称</th>
+					<th class="">最小/最大交易价格</th>
+					<th class="">交易数量</th>
+					<th class="">当前币价</th>
+					<th class="">买1枚币赠送经验值</th>
+					<th class="">卖1枚币扣经验值</th>
+					<th class="">交易时间</th>
+					<th class="">手续费状态</th>
+					<th class="">商人挂买单</th>
+					<th class="">商人挂卖单</th>
+					<th class="">状态</th>
+					<th class="">操作</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td>{$vo.name}</td>
+							<td>{$vo['price_min']*1} / {$vo['price_max']*1} <?php if($vo['fenqu']=='cny'){ echo '人民币价格';}else{ echo '币对价格'; } ?></td>
+							<td>{$vo.num_list}</td>
+							<td>{$vo['price']*1} </td>
+							<td>{$vo['jyzhi_s']*1} </td>
+							<td>{$vo['fee_emp']*1} </td>
+							<td>{$vo.time_start}点-{$vo.time_end}点</td>
+							<td>
+								<eq name="vo.sta_fee" value="1">开启</eq>
+                                <eq name="vo.sta_fee" value="0">暂停</eq>
+							</td>
+							<td>
+								<eq name="vo.shop_buy" value="1">开启</eq>
+                                <eq name="vo.shop_buy" value="0">关闭</eq>
+							</td>
+							<td>
+								<eq name="vo.shop_sell" value="1">开启</eq>
+                                <eq name="vo.shop_sell" value="0">关闭</eq>
+							</td>
+							<td>
+								<eq name="vo.status" value="1">开启</eq>
+                                <eq name="vo.status" value="0">暂停</eq>
+							</td>
+							<td>
+								<a href="{:U('index_edit?id='.$vo['id'])}" class="btn btn-primary btn-xs"><img style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="编辑" src="/Public/Admin/images/c-ic3.png"/> </a>
+								<?php if($vo['status']==1){ ?>
+								<img onclick="status_no({$vo['id']})" style="width: 22px;margin-bottom:3px;margin-right: 4px;" title="暂停" src="/Public/Admin/images/zanting.png"/>
+								<?php }else{ ?>
+								<img onclick="status_ok({$vo['id']})" style="width: 22px;margin-bottom:3px;margin-right: 4px;" title="开启" src="/Public/Admin/images/end.png"/>
+								<?php }?>
+								<img onclick="status_del({$vo['id']})" style="width: 22px;margin-bottom:3px;margin-right: 4px;" title="删除" src="/Public/Admin/images/end.png"/>
+							</td>
+						</tr>
+					</volist>
+
+					<else/>
+					<td colspan="14" class="text-center">Oh! 暂时还没有内容!</td>
+				</notempty>
+				</tbody>
+			</table>
+		</form>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+//暂停
+function status_no(id){
+  	layer.open({
+      	content: '确认要暂停吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Trademarket/index_no")}',
+				data:{'id':id,type:1},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function status_ok(id){
+  	layer.open({
+      	content: '确认要开启吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Trademarket/index_ok")}',
+				data:{'id':id,type:1},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function status_del(id){
+  	layer.open({
+      	content: '确认要删除吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Trademarket/index_del")}',
+				data:{'id':id,type:1},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+	$(".page > div").children("a").each(function(){
+		var ahref = $(this).attr('href');
+		var ahrefarr = ahref.split("/");
+		var ahlength = ahrefarr.length;
+		if(ahrefarr[ahlength-2]=="p"){
+			var jiewei = ahrefarr[ahlength-1].split(".");
+			var page = jiewei[0];
+		}
+		ahrefarr.splice(ahlength-2,2);
+		var newhref = "";
+		for(var i=0;i<ahrefarr.length;i++){
+			if(i>0 && i<3){
+				newhref = newhref + "/" + ahrefarr[i];
+			}
+			if(i==3){
+				newhref = newhref + "/" + ahrefarr[i] + ".html?";
+			}
+			if(i>=4){
+				if(i%2==0){
+					newhref = newhref + "&" + ahrefarr[i];
+				}else{
+					newhref = newhref + "=" + ahrefarr[i];
+				}
+			}
+		}
+		newhref = newhref+"&p="+page;
+		$(this).attr("href",newhref);
+	});
+	
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Trade/trade')}");
+	</script>
+</block>

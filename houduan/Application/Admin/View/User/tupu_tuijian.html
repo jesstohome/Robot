@@ -1,0 +1,152 @@
+<include file="Public:header"/>
+<style>
+*{font-size:14px;}
+*{font-size:14px;}
+*{margin: 0;padding: 0;font-family: "微软雅黑";}
+li{list-style: none;}
+a{text-emphasis: none;}
+.tree ul,ol{margin: 0 0 0px 40px;}
+.tree {min-height:20px;padding:19px 0;margin-bottom:2rem;}
+.tree li {list-style-type:none;margin:0;padding:-5px 5px 0 5px;position:relative;}
+.tree li::before, .tree li::after {content:'';left:-7px;position:absolute;right:auto;}
+.tree li::before {border-left:1px solid #999;bottom:30px;height:100%;top:0;width:1px}
+.tree li::after {border-top:1px solid #999;height:20px;top:30px;width:20px}
+.tree li span {font-size:11px;border-radius:5px;display:inline-block;padding:3px 1px;text-decoration:none;margin-top: 19px;margin-right: 4px;}
+.tree li.parent_li>span {cursor:pointer}
+.tree>ul>li::before, .tree>ul>li::after {border:0}
+.tree li:last-child::before {height:30px}
+ul:focus,li:focus,span:focus,a:focus{border:none;outline:none;}
+.backjdhd{color: white;background:#006a7c;}
+.backjdhd0{color: white;background:#006a7c;}
+.backjdhd1{color: white;background:#006a7c;padding: 10px 39px!important;}
+.backjdhd2{color: white;background:#006a7c;}
+.backjdhd3{color: white;background:#006a7c;}
+.parent{color: white;background:#006a7c;}
+.child{color: white;background: #006a7c;}
+.grand-child{color: white;background: #b94a48;}
+.great-grand-child{color: white;background: #08538e;}
+.great-great-grand-child{color: white;background: #795548;}
+.button{background:none;border:none;}
+.root_close,.center_open,.bottom_close{position: absolute;width: 500px;height: 40px;top: 3px;left: 0;}
+.root_open,.center_close,.bottom_open{position: absolute;width: 500px;height: 40px;top: 3px;left: 0;}
+.main {
+    background-color: #fff;
+    height: 800px;
+}
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">会员图谱</span>
+		</div>
+		<div class="cf">
+			<div class="fl fr" style="display: flex;">
+				<select style="height: 38px;width: 217px;border-radius: 3px;border: 1px solid #ECECEC;margin-left: 18px;" id="type" name="type" class="form-control">
+					<option value="id">用户ID</option>
+					<option value="username" <eq name="Think.get.field" value="username">selected</eq> >手机号</option>
+				</select>
+              <span style="line-height: 36px;margin-left: 32px;">搜索内容:</span><input style="height: 38px;width: 217px;border-radius: 3px;border: 1px solid #ECECEC;margin-left: 18px;" type="text" maxlength='11' value="<?php if(!empty($mas)){ echo @$mas; }?>" name="mas" id="mas" class="layui-input" />
+				<input type="button" style="background: #1BB495;width: 69px;height: 37px;border: none;color: #fff;border-radius: 3px;margin-left: 13px;" onclick="tijiao()" class="layui-btn layui-btn-normal" value="搜索">
+			</div>
+        </div>
+      	<div class="data-table table-striped">
+				<div id="tagscontent">
+					<script type="text/javascript" src="__PUBLIC__/Common/jquery.min.js"></script>
+					<script type="text/javascript" src="__PUBLIC__/Common/jquery.ztree.core-3.5.js"></script>
+					
+					<div class="formbody">
+						<div class="core_con">
+							<div style="font-size:9pt;">
+                            <div class="box-bg"style="margin-top: 10px;">
+							<div class="content_wrap">
+								<div class="zTreeDemoBackground tree">
+                                  <volist name="zyh" id="vo">
+                              	<script type="text/javascript">
+                                  $(function  () {
+						var setting = { 
+							view: { showLine: true }, 
+							data: { simpleData: { enable: true } } 
+						};
+                                  var idx="{$vo['id']}";
+                                $(document).ready(function(){
+                                    var $user1 = $('#user'+idx).val();
+                                    $.ajax({
+                                        type: "post",
+                                        dataType : "json",
+                                        global : false,
+                                        url : "{:U('User/getTree')}",
+                                        data : {
+                                            user1 : $user1,
+                                        },
+                                        success : function(data, textStatus) {
+                                            if (data.status == 0){
+                                                zNodes1 = data.data;
+                                                $.fn.zTree.init($("#treeDemo"+idx), setting, zNodes1);
+                                            } else {
+                                                alert("您還沒有");
+                                            }
+                                            return ;
+                                        }
+                                    });
+                                });
+                                  }()); 
+                                </script>
+								<input name="user{$vo['id']}" id="user{$vo['id']}" type="hidden" value="{$vo['id']}" />
+								
+										<ul id="treeDemo{$vo['id']}">
+										</ul>
+                                  </volist>
+                              
+									</div>
+							</div>
+                              </div>
+						</div>
+					</div>
+					<div class="clear"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+<script>
+function tijiao(){
+  	var type=document.getElementById("type").value;
+  	var mas=document.getElementById("mas").value;
+  	if(mas==""){
+      	layer.msg("请输入搜索内容");return false;
+    }
+  	location.href = '/admin/user/tupu_tuijian2.html?mas='+mas+'&type='+type;
+}
+layui.use(['element','laypage', 'layer', 'laydate', 'layedit'], function(){
+  	var element = layui.element;
+  	var laypage = layui.laypage,layer = layui.layer,laydate = layui.laydate;
+  	var layedit = layui.layedit;
+  	laypage.render({
+      	elem: 'demo7',
+      	count: 100,
+      	layout: ['count', 'prev', 'page', 'next', 'limit', 'refresh', 'skip'],
+      	jump: function(obj){}
+    });
+  	laydate.render({ elem: '#test1' });
+  	laydate.render({ elem: '#test2' });
+});
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/tupu_tuijian')}");
+	</script>
+</block>

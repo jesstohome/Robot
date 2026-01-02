@@ -1,0 +1,100 @@
+<include file="Public:header"/>
+<link href="__PUBLIC__/Admin/index_css/style.css" rel="stylesheet">
+<link href="__PUBLIC__/Admin/index_js/morris.js-0.4.3/morris.css" rel="stylesheet">
+<script src="__PUBLIC__/Admin/index_js/morris.js-0.4.3/morris.min.js" type="text/javascript"></script>
+<script src="__PUBLIC__/Admin/index_js/morris.js-0.4.3/raphael-min.js" type="text/javascript"></script>
+<div id="main-content" style="height:800px;">
+    <div id="top-alert" class="fixed alert alert-error" style="display: none;">
+        <button class="close fixed" style="margin-top: 4px;">&times;</button>
+        <div class="alert-content">警告内容</div>
+    </div>
+     <div class="cf">
+            <div class="search-form fr cf">
+                <div class="sleft">
+                    <form name="formSearch" id="formSearch" method="get" name="form1" >
+                        <a id="day1" style="background: #1BB495;" class="btn btn-success" href="/index.php/Index/tongji?day=1">今天</a>		
+            			<a  style="background: #1BB495;" class="btn btn-success" href="/index.php/Index/tongji?day=2">昨天</a>
+            			<a  style="background: #1BB495;" class="btn btn-success" href="/index.php/Index/tongji?day=3">最近7天</a>
+            			<a  style="background: #1BB495;" class="btn btn-success" href="/index.php/Index/tongji?day=4">本月</a>
+            			<a  style="background: #1BB495;" class="btn btn-success" href="/index.php/Index/tongji?day=5">上月</a>
+                        <!-- 时间筛选 -->
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+                        <a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+                    </form>
+                    <script>
+                        $(function(){
+                            $('#search').click(function(){ $('#formSearch').submit(); });
+                        });
+                        $(".search-input").keyup(function(e){
+                            if(e.keyCode===13){ $("#search").click();return false; }
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    <div class="data-table table-striped">
+			<table class="">
+				<thead>
+					<tr>
+						<th class="">新增用户</th>
+						<th class="">一级新增用户</th>
+						<th class="">二级级新增用户</th>
+						<th class="">三级级级新增用户</th>
+						<th class="">充值人数</th>
+						<th class="">一级充值人数</th>
+						<th class="">二级充值人数</th>
+						
+						<th class="">充值金额</th>
+						<th class="">提现金额</th>
+						<th class="">首充人数</th>
+						<th class="">一级首充人数</th>
+						<th class="">二级首充人数</th>
+						<th class="">活跃用户</th>
+					</tr>
+				</thead>
+				<tbody>
+					<notempty name="list">
+						<volist name="list" id="vo">
+							<tr>
+								<td>{$vo['jinri_user_all']}</td>
+								<td><a href="{$vo['href_1']}">{$vo['jinri_user_1']}</a></td>
+								<td><a href="{$vo['href_2']}">{$vo['jinri_user_2']}</a></td>
+								<td><a href="{$vo['href_3']}">{$vo['jinri_user_3']}</a></td>
+								<td>{$vo['total_chongzhi']}</td>
+								<td>{$vo['jinri_chongzhi1']}</td>
+								<td>{$vo['jinri_chongzhi2']}</td>
+								
+								<td>{$vo['jinri_jine']}</td>
+								<td>{$vo['jinri_tixian']}</td>
+								
+								<td>{$vo['first_rechage_all']}</td>
+								<td>{$vo['first_1']}</td>
+								<td>{$vo['first_2']}</td>
+								<td>{$vo['huoyue_user']}</td>
+							</tr>
+						</volist>
+					<else/>
+						<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+					</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+   
+</div>
+<include file="Public:footer"/>
+<block name="script">
+    <script type="text/javascript" charset="utf-8">
+        //导航高亮
+        highlight_subnav("{:U('Index/tongji')}");
+        $('.sf-mstbc').click(function(){
+        	$('.mstbc-tan').show();
+        })
+        $('.mstbc-tan-button span').click(function(){
+        	$('.mstbc-tan').hide();
+        })
+    </script>
+</block>

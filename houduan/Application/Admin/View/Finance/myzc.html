@@ -1,0 +1,338 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+	    .layui-layer-content span{
+        padding-left: 20px;
+    }
+    .title-span {
+        display: inline-block;
+    }
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h" style="height:130px">
+		
+			
+			<span style="color:red;font-size:14px;">{$text}</span>
+		</div>
+		<div class="cf">
+			<div class="search-form fr cf">
+				<div class="sleft">
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+						<input type="hidden" name="time_type" value="addtime" />
+						<select style=" width: 160px; float: left; margin-right: 10px;" name="status" class="form-control">
+                            <option value="">支付状态</option>
+                            <option value="1">等待审核</option>
+                            <option value="2">成功</option>
+                            <option value="3">失败</option>
+                            <option value="4">代付中</option>
+                        </select>
+                        	<select style=" width: 160px; float: left; margin-right: 10px;" name="tixian_type" class="form-control">
+                            <option value="">提现类型</option>
+                            <option value="1">USDT_TRC20提现</option>
+                            <option value="2">USDT_ERC20提现</option>
+                            <option value="3">银行卡提现</option>
+                            <option value="4">api代付</option>
+                        </select>
+                        <select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+                            <option value="userid" <eq name="Think.get.field" value="userid">selected</eq>>用户ID</option>
+                            <option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq>>手机号</option>
+                            <option value="username" <eq name="Think.get.field" value="username">selected</eq>>用户名称</option>
+                        </select>
+                        <input type="text" name="name" class="search-input form-control" value="{$Think.get.name}" placeholder="输入内容" style="">
+						<!-- 时间筛选 -->
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 50px;" name="address" value="{$Think.get.address}" placeholder="提现钱包地址" >
+						<a style="margin-left 20px;" class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<a onclick="pltongguo()" class="btn btn-success" style="font-size:12px;padding:5px;margin-bottom: 3px;margin-right: 4px;">批量通过</a>
+		<a onclick="pljujue()" class="btn btn-fail" style="font-size:12px;padding:5px;margin-bottom: 3px;margin-right: 4px;">批量拒绝</a>
+		<div class="data-table table-striped">
+		   
+			<table class="">
+				<thead>
+				<tr>
+					<th class="row-selected row-selected"><input class="check-all" type="checkbox"/></th>
+					<th class="">ID</th>
+					<th class="">用户ID</th>
+					<th class="">账户</th>
+					<th class="">用户名称</th>
+					<th class="">手机号码</th>
+					<th class="">币种</th>
+					<th width="">交易hash</th>
+					<th width="">提现时间</th>
+					<th width="">货币</th>
+					<th width="">提现地址</th>
+				
+					<th width="">USDT金额</th>
+				    <th width="">手续费</th>
+				    	<th width="">法币金额</th>
+					<th width="">说明</th>
+					<th width="">状态</th>
+					<th width="">操作</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td><input class="ids" type="checkbox" name="id[]" value="{$vo.id}"/></td>
+							<td>{$vo.id}</td>
+							<td> <a href="/index.php/User/index?starttime=&endtime=&level_tuandui=&mobile=&id={$vo['uid']}%09&username=&invit=">{$vo.uid} </a></td>
+							<td>{$vo.text}</td>
+							<td><span style="color:#0000FF">{$vo['reamrk2']}</span><br><?php echo getusername($vo['uid']); ?> <br> <span style="color:red">{$vo.reamrk}</span></td>
+								<td><?php echo getmobile($vo['uid']); ?></td>
+							<td>{$vo.coin}</td>
+							<td>{$vo.hash}</td>
+							<td>{$vo.create_time|addtime}</td>
+							<td style="color:red">{$vo['from']}</td>
+							
+							<td>{$vo['to']}</td>
+							
+						
+							<td>{$vo['amount']}</td>
+						    <td>{$vo['fee_amount']}</td>
+						    <td><?php echo getfabiamout($vo['amount']); ?></td>
+							<td>{$vo['memo']}</td>
+							<!--<td><a href="/{$vo['img']}" target="_blank"><img src="/{$vo['img']}" width="100" height="100"></a></td>-->
+							<td>
+							   <?php if($vo['status'] == 1) {?>
+							        Success
+							   <?php } elseif($vo['status'] == 2) { ?>
+							        Failed
+							        <?php } elseif($vo['status'] == 4) { ?>
+							        Paying
+							   <?php } else { ?>
+							        Pending
+							   <?php }?>
+							</td>
+							<td>
+							   
+							    <?php if(in_array($vo['status'], [1,2])) {?>
+							        ---
+							   <?php } else { ?>
+							   
+							    <a onclick="daifu({$vo['id']},1)" class="btn btn-success" style="font-size:12px;padding:5px;margin-bottom: 3px;margin-right: 4px;">Api pay</a>
+							   
+							    <a onclick="audit({$vo['id']},1)" class="btn btn-success" style="font-size:12px;padding:5px;margin-bottom: 3px;margin-right: 4px;">Approve</a>
+							    <a onclick="audit({$vo['id']},2)" class="btn btn-success" style="font-size:12px;padding:5px;margin-bottom: 3px;margin-right: 4px;">Reject</a>
+							   <?php }?>
+							</td>
+						</tr>
+					</volist>
+					<else/>
+					<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+				</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}指定页数 <input type="text" id="p" style="width:30px"> <button id="tppage">查询</button></div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+ $("#tppage").click(function(){
+        var p = $("#p").val();
+        window.location = "/index.php/Finance/myzc/p/"+p;
+})
+    function pltongguo(){
+        var idArray = ""
+  
+        $.each($('input:checkbox:checked'),function(){
+            
+            idArray += $(this).val()+",";
+        });
+        console.log(idArray)
+        $.ajax({
+			type:'post',
+			url:'{:U("Finance/pltongguo")}',
+			data:{
+			    'id':idArray,
+			},
+			cache:false,
+			dataType:'json',
+			success:function(data){
+				layer.msg(data.info);
+				if (data.status == 1) {
+					window.location.reload();
+				}
+			}
+		});
+        
+    }
+    function pljujue(){
+        var idArray = ""
+  
+        $.each($('input:checkbox:checked'),function(){
+            
+            idArray += $(this).val()+",";
+        });
+        console.log(idArray)
+        $.ajax({
+			type:'post',
+			url:'{:U("Finance/pljujue")}',
+			data:{
+			    'id':idArray,
+			},
+			cache:false,
+			dataType:'json',
+			success:function(data){
+				layer.msg(data.info);
+				if (data.status == 1) {
+					window.location.reload();
+				}
+			}
+		});
+        
+    }
+    function audit(id,type) {
+        var text = type == 1 ? "确认通过审核么" : "确认拒绝审核么";
+      	layer.open({
+          	content: text,
+          	btn: ['确认', '取消'],
+          	shadeClose: false,
+          	yes: function(){
+          	    
+          	    if(type == 1) {
+          	        layer.open({
+				type: 1 //Page层类型
+				,area: ['300px', '250px']
+				,title: '充值申请单'
+				,shade: 0.6 //遮罩透明度
+				,maxmin: false //允许全屏最小化
+				,anim: 5 //0-6的动画形式，-1不开启
+				,content: '<span class="title-span">hash :&nbsp;&nbsp;</span>&nbsp;<input type="text" class="form-control " id="hash" name="hash" value=""></br>' +
+						'<span class="title-span">转账地址 :&nbsp;&nbsp;</span>&nbsp;&nbsp;<input type="text" class="form-control " id="from" name="from" value=""></br>' +
+						'<div class="form-item cf" style="text-align:center"><button type="button" class="rec_fu submit btn submit-btn">提交</button></div>'+
+						'</div>'
+				, success: function () {
+					$('.submit').click(function (){
+						var hash = $('#hash').val();
+						var from = $('#from').val();
+
+						if(!hash || !from) {
+							layer.msg('请填写完整后再提交！');
+						}
+						
+                        $.ajax({
+            				type:'post',
+            				url:'{:U("Finance/audit_zc")}',
+            				data:{
+            				    'id':id,
+            				    'type':type,
+            				    'hash':hash,
+            				    'from':from
+            				},
+            				cache:false,
+            				dataType:'json',
+            				success:function(data){
+            					layer.msg(data.info);
+            					if (data.status == 1) {
+            						window.location.reload();
+            					}
+            				}
+            			});
+						
+					});
+				}
+			});
+          	    } else {
+          	       $.ajax({
+    				type:'post',
+    				url:'{:U("Finance/audit_zc")}',
+    				data:{
+    				    'id':id,
+    				    'type':type
+    				},
+    				cache:false,
+    				dataType:'json',
+    				success:function(data){
+    					layer.msg(data.info);
+    					if (data.status == 1) {
+    						window.location.reload();
+    					}
+    				}
+    			});
+          	   }
+          	    
+        
+    		}, no: function(){}
+    	});
+    }
+    
+     function daifu(id,type) {
+        
+        layer.confirm('确定提交代付吗', {icon: 3, title:'提示'}, function(index){
+             
+              layer.close(index);
+              layer.msg('Loading...', {
+                  icon: 16
+                  , shade: 0.01
+                  , time: 5000
+                });
+              $.ajax({
+        				type:'post',
+        				url:'{:U("Finance/daifu")}',
+        				data:{
+        				    'id':id,
+        				    'type':type,
+        				  
+        				},
+        				cache:false,
+        				dataType:'json',
+        				success:function(data){
+        					layer.msg(data.info);
+        					if (data.status == 1) {
+        					    setTimeout(function (data) {
+                                  //最后数据加载完 让 loading层消失
+                                 	window.location.reload();
+                                }, 3000);
+        					
+        					}
+        				}
+                });
+            });
+            
+      	
+    }
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Finance/myzc')}");
+	</script>
+</block>

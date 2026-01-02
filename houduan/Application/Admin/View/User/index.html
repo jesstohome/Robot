@@ -1,0 +1,710 @@
+<include file="Public:header"/>
+<div id="main-content" style="width:100%;">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<style>
+		.main{overflow: auto;min-height: 740px;}
+		.btn-success {color: #ffffff;background-color: #5688CD;}
+		.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+		.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+		.table-striped tbody .zhengcc{color:#22C6AB;}
+		.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+		.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+		.main {padding-top: 0px;}
+	</style>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">会员管理</span>
+			<?php if(session('admin_id') == 1) {?>
+			<a class="btn btn-success" style="width: 94px;padding-left:9px;font-size: 12px;" href="useradd">
+				<img style="width: 16px;margin-bottom: 3px;margin-right: 4px;" src="/Public/Admin/images/resihes.png"/>新增会员
+			</a>
+			<?php } ?>
+			<div style="float:right;">
+			    <?php if(session('admin_id') == 1) {?>
+				<button style="background: #EF5464;" class="ajax-post btn  btn-warning  ajax-post" url="status?type=forbid" target-form="ids">禁止登录</button>
+				<?php } ?>
+				<button style="background: #1BB495;" class="btn btn-success" url="{:U('Finance/userExcel')}" target-form="ids" id="submit" type="submit">导出选中</button>
+			</div>
+		</div>
+		<div class="cf" style="float:left">
+			<div class="search-form fr cf">
+				<div class="sleft" >
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+                        <!-- 时间筛选 -->
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<select style="width: 150px;float:left;margin-right:10px;  border-radius: 3px;" name="level_user" class="form-control">
+							<option value="" >个人等级</option>
+							<volist name="leveluser" id="vo3">
+								<option value="{$vo3['id']}" <eq name="Think.get.level_user" value="$vo3['id']">selected</eq>> {$vo3['name']} </option>
+							</volist>
+						</select>
+						<!--<select style="width: 150px;float:left;margin-right:10px;  border-radius: 3px;" name="level_tuandui" class="form-control">-->
+						<!--	<option value="" >代理等级</option>-->
+						<!--	<volist name="leveltuandui" id="vo4">-->
+						<!--		<option value="{$vo4['id']}" <eq name="Think.get.level_tuandui" value="$vo4['id']">selected</eq>> {$vo4['name']} </option>-->
+						<!--	</volist>-->
+						<!--</select>-->
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="mobile" value="{:I('get.mobile')}" placeholder="手机号码" >
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="id" value="{:I('get.id')}" placeholder="用户ID" >
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="username" value="{:I('get.username')}" placeholder="用户名称" >
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="invit" value="{:I('get.invit')}" placeholder="邀请码">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="zt_mobile" value="{:I('get.zt_mobile')}" placeholder="推荐人手机号">
+						<!--<select style="width: 150px;float:left;margin-right:10px;  border-radius: 3px;" name="field" class="form-control">-->
+						<!--		<option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq> >手机号码</option>-->
+						<!--	    <option value="id" <empty name="Think.get.field">selected</empty> >用户ID</option>-->
+						<!--	    <option value="username" <eq name="Think.get.field" value="username">selected</eq> >用户名称</option>-->
+						<!--        <option value="invit" <eq name="Think.get.field" value="invit">selected</eq> >邀请码</option>-->
+						<!--	    <option value="zt_mobile" <eq name="Think.get.field" value="zt_mobile">selected</eq> >推荐人手机号</option>-->
+						<!--	    <option value="r_nums" <eq name="Think.get.field" value="r_nums">selected</eq> >直推人数</option>-->
+						<!--	    <option value="xq_nums" <eq name="Think.get.field" value="xq_nums">selected</eq> >团队人数</option>-->
+						<!--	<volist name="coincoin" id="vo2">-->
+						<!--		<option value="{$vo2['name']}" <eq name="Think.get.field" value="$vo2['name']">selected</eq>> {$vo2['js_yw']} 地址</option>-->
+						<!--	</volist>-->
+						<!--</select>-->
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<!--<input type="text" name="name" style=" border-radius: 3px; width:400px;" class="search-input form-control" value="{$Think.get.name}" placeholder="请输入查询内容" style="">-->
+						<a class="sch-btn" href="javascript:;" id="search" style="padding-left:50px"> <i class="btn-search"></i> <button style="background: #1BB495;" class="btn btn-success">查询</button></a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<form id="form" action="{:U('User/userExcel')}" method="post" class="form-horizontal">
+				<table class="" >
+					<thead>
+					<tr>
+						<th class="row-selected row-selected">
+							<input class="check-all" type="checkbox"/>
+						</th>
+						<th style="width: 5px">用户ID</th>
+						<th >用户名</th>
+						<th class="">国码</th>
+						<th class="">手机号</th>
+						<th class="">下级</th>
+						<th class="" >
+							<span style="width:100px;display:inline-block;">
+								<span style="display: inline-block;">个人等级</span>
+					     	<span style="float:right;">
+							<a style="display:block;height: 9px;line-height: 9px;margin-top: 2px;"  href="{:U('User/index?type=level_user&px=asc')}"><?php if($type=='level_user' && $px=='asc'){ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							<a  style="display:block;height: 9px;line-height: 9px;" href="{:U('User/index?type=level_user&px=desc')}"><?php if($type=='level_user' && $px=='desc'){ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							</span>
+							</span>
+						</th>
+						<!--<th class="" >-->
+						<!--	<span style="width:100px;display:inline-block;">-->
+						<!--		<span style="display: inline-block;">代理等级</span>-->
+					 <!--    	<span style="float:right;">-->
+						<!--	<a style="display:block;height: 9px;line-height: 9px;margin-top: 2px;"  href="{:U('User/index?type=level_tuandui&px=asc')}"><?php if($type=='level_tuandui' && $px=='asc'){ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang1.png" alt="" style="width:1rem;"/><?php } ?></a>-->
+						<!--	<a  style="display:block;height: 9px;line-height: 9px;" href="{:U('User/index?type=level_tuandui&px=desc')}"><?php if($type=='level_tuandui' && $px=='desc'){ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia1.png" alt="" style="width:1rem;"/><?php } ?></a>-->
+						<!--	</span>-->
+						<!--	</span>-->
+						<!--</th>-->
+						
+						<th class="">推荐人</th>
+						<th class="">邀请码</th>
+						<th class="">钱包地址</th>
+						<th class="" >
+							<span style="width:80px;display:inline-block;">
+								<span style="display: inline-block;">直推人数</span>
+					     	<span style="float:right;">
+							<a style="display:block;height: 9px;line-height: 9px;margin-top: 2px;"  href="{:U('User/index?type=r_nums&px=asc')}"><?php if($type=='r_nums' && $px=='asc'){ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							<a  style="display:block;height: 9px;line-height: 9px;" href="{:U('User/index?type=r_nums&px=desc')}"><?php if($type=='r_nums' && $px=='desc'){ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							</span>
+							</span>
+						</th>
+						<th class="" style="width:80px;">
+							<span style="width:80px;display:inline-block;">
+							<span style="display: inline-block;">团队人数</span>
+							<span style="float:right;">
+							<a style="display:block;height: 9px;line-height: 9px;margin-top: 2px;"  href="{:U('User/index?type=xq_nums&px=asc')}"><?php if($type=='xq_nums' && $px=='asc'){ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="升序" src="__PUBLIC__/Admin/menu/shang1.png" alt="" style="width:1rem;"/><?php } ?></a>
+							<a  style="display:block;height: 9px;line-height: 9px;" href="{:U('User/index?type=xq_nums&px=desc')}"><?php if($type=='xq_nums' && $px=='desc'){ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia2.png" alt="" style="width:1rem;"/> <?php }else{ ?> <img title="降序" src="__PUBLIC__/Admin/menu/xia1.png" alt="" style="width:1rem;"/><?php } ?></a>
+								</span>
+									</span>
+						</th>
+				
+					
+						<th class="">账户详情</th>
+					
+						<th class="">能量值</th>
+						<!--<th class="">大神矿力</th>-->
+						<th class="">机器人数量</th>
+						<th class="">注册/登录IP</th>
+						<th class="">注册/最后登录时间</th>
+						
+						<?php if(session('admin_id') == 1) {?>
+						<th class="" width="100" style="text-align:center;"><span style="width:230px;display: inline-block;text-overflow:ellipsis;overflow:hidden; ">操作管理</span></th>
+						<?php } ?>
+					</tr>
+					</thead>
+					<tbody>
+					<notempty name="list22">
+						<volist name="list22" id="vo">
+							<tr>
+								<td><input class="ids" type="checkbox" name="id[]" value="{$vo.id}"/></td>
+							
+								<td>{$vo.id}</td>
+									<td>{$vo.username}</td>
+									<td>{$vo['card']}</td>
+								<td><a href="{:U('User/index?zt_mobile='.$vo['mobile'])}">{$vo.mobile}</a></td>
+								<td><a href="tupu_tuijian2.html?mas={$vo.id}&type=id">查看下级</a></td>
+								<td>{$vo.level_user}</td>
+								<!--<td>{$vo.level_tuandui}</td>-->
+                              	<td> <a href="/index.php/User/index?starttime=&endtime=&level_tuandui=&mobile={$vo['zt_username']}&id=&username=&invit=&zt_mobile=">{$vo.zt_username}</a></td>
+                              	<td><span class="bg-1">{$vo.invit}</span></td>
+                              	<td><a href="javascript:;" onclick="showid('{$vo['id']}');">钱包地址</a></td>
+                              	<td>{$vo.r_nums}</td>
+                                <td>{$vo.xq_nums}</td>
+                              	<td>{$vo['zhanghu']} <br> <span class="bg-1" onclick="tibi_no({$vo['id']})" >充值</span>
+                              	<!--<span class="bg-2" onclick="zengsongai({$vo['id']})" >赠送机器人</span>-->
+                              	</td>
+                              	
+                              	<td>{$vo['qianbao']} <br><span class="bg-3">{$vo['jyzhi2']*1}</span></td>
+                              	<!--<td><span class="bg-2">{$vo['ww_yx']*1}</span></td>-->
+                              	<td><span class="bg-2">{$vo['aidata']}</span></td>
+                              	<td>{$vo['addip']}<br>{$vo['idcardinfo']}</td>
+								<td>{$vo.addtime|addtime}<br>{$vo.denglu_time|addtime} </td>
+								
+								<?php if(session('admin_id') == 1) {?>
+								<td>
+									<!--<?php if($vo['sta_pipei']==0){ ?>-->
+									<!--<a class="btn btn-success" style="width: 94px;padding-left:9px;font-size: 12px;" onclick="shiming_ok({$vo['id']})" >-->
+									<!--	开启实名不验证匹配信息-->
+									<!--</a>-->
+									<!--<?php }else{ ?>-->
+									<!--<a class="btn btn-success" style="width: 94px;padding-left:9px;font-size: 12px;" onclick="shiming_no({$vo['id']})" >-->
+									<!--	关闭实名不验证匹配信息-->
+									<!--</a>-->
+									<!--<?php } ?>-->
+									<a href="{:U('User/edit2?id='.$vo['id'])}" class="btn-xs" >
+									编辑
+									</a>
+									<?php if($vo['sta_tibi']==1){ ?>
+										
+										<a onclick="tixian_shop({$vo['id']})" target="_blank" class="ajax-post" type="button" style="border: none;background: none;" >
+                                  	    禁止提现
+                                  	    </a>
+									<?php }else{ ?>
+										<a onclick="tibi_start({$vo['id']})" target="_blank" class="ajax-post" type="button" style="border: none;background: none;" >
+                                  	    开启提现
+                                  	    </a>
+									
+									<?php } ?>
+									<!--<?php if($vo['sta_kjfhong']==1){ ?>
+										<img onclick="kjfhong_no({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="禁止矿机分红" src="/Public/Admin/menu/an2.png"/>
+									<?php }else{ ?>
+										<img onclick="kjfhong_start({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="开启矿机分红" src="/Public/Admin/menu/an2.png"/>
+									<?php } ?>
+									<?php if($vo['sta_tuandui']==1){ ?>
+										<img onclick="tuandui_no({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="禁止团队奖" src="/Public/Admin/menu/an4.png"/>
+									<?php }else{ ?>
+										<img onclick="tuandui_start({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="开启团队奖" src="/Public/Admin/menu/an4.png"/>
+									<?php } ?>-->
+									<!--<?php if($vo['shop']==1){ ?>-->
+									<!--	<img onclick="close_shop({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="关闭商家" src="/Public/Admin/images/end.png"/>-->
+									<!--<?php }else{ ?>-->
+									<!--	<img onclick="start_shop({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="开启商家" src="/Public/Admin/images/start.png"/>-->
+									<!--<?php } ?>-->
+								
+									<!--<button onclick="start_shop({$vo['id']})" target="_blank" class="ajax-post" type="button" style="border: none;background: none;" >-->
+         <!--                         	    设置代理商-->
+         <!--                         	</button>-->
+                                  		<button onclick="beizhu({$vo['id']})" target="_blank" class="ajax-post" type="button" style="border: none;background: none;" >
+                                  	    备注
+                                  	</button>
+                                  	<a href="{:U('User/billlist?id='.$vo['id'])}" target="_blank" class="btn-xs" >
+                                  		资金明细
+                                  	</a>
+                                  
+    								<button style="border: none;background: none;" title="解冻" class="ajax-post" type="button" onclick="jiedong_10fenzhong({$vo['id']})">
+                                    	删除
+                                    </button>
+    							       <br>
+    							       {$vo['reamrk']}
+                                </td>
+                                <?php } ?>
+							</tr>
+						</volist>
+						<else/>
+						<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+					</notempty>
+					</tbody>
+				</table>
+			</form>
+			<div class="page"><div style="float:left;">{$page} 指定页数 <input type="text" id="p" style="width:30px"> <button id="tppage">查询</button></div><br /></div>
+	</div>
+</div>
+<style type="text/css">
+	.user_tan{position: fixed;top: 0;background: rgba(0,0,0,0.5);width: 100%;height: 100%;left: 0;z-index: 999;}
+    .user_kuang{background: #fff;width: 550px;margin: 300px auto;position: relative;}
+    .layui-layer-title{color: #fff!important;background-color: #4b89fc!important;}
+    .qx{position: absolute;top: 6px;right: 20px;background: none;border: none;color: #fff;font-size: 20px;}
+    .user_kuang_div{padding:20px;}
+    .user_kuang .layui-input{width:263px;margin-bottom: 8px;height:47px;}
+    .prompt_box {position: fixed;width: 100%;text-align: center;display: none;font-size: 13px;top: 46%;left: 0%;z-index: 9999;}
+    .prompt_box span{background-color: rgba(0, 0, 0, .6);color: #FFFFFF;padding: 6px 12px;border-radius: 3px;}
+    .rec_fu{font-size: 13px;float: right;}
+</style>
+<div class="user_tan"  style="display:none;">
+		<div class="user_kuang">
+          <div class="layui-layer-title">钱包地址</div>
+          <div class="address_mas">
+          		<div class="user_kuang_div">trc20地址：<span id="trc20"></span> <span class="rec_fu btn btn-info uti2" data-clipboard-text="">复制</span></div>
+          		<div class="user_kuang_div">erc20地址：<span id="erc20"></span> <span class="rec_fu btn btn-info erc202" data-clipboard-text="">复制</span></div>
+          		<div class="user_kuang_div">银行：<span id="bank"></span> <span class="rec_fu btn btn-info bank2" data-clipboard-text="">复制</span></div>
+          </div>
+			<button type="button" class="qx">x</button>
+		</div>
+	</div>
+<div class="prompt_box">
+	<span>复制成功</span>
+</div>							
+	<script src="/Public/js/clipboard.min.js"></script> 
+<script>
+$("#tppage").click(function(){
+    var p = $("#p").val();
+    window.location = "/index.php/User/index.html?&p="+p;
+})
+function start_shop(id){
+  	layer.open({
+      	content: '您确认要设置代理商吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/start_shop")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function zengsongai(id){
+    layer.open({
+      	content: '<div style="color: #000;">您确认要赠送吗？</div><br>数量：<input type="text" id="num"> <br>机器人：<select id="kjid"><option value="27">0号</option><option value="22">1号</option><option value="23">2号</option><option value="24">3号</option><option value="25">4号</option><<option value="26">5号</option></select>',
+      	btn: ['确认', '取消'],
+      	area: ['350px', '320px'],
+      	shadeClose: false,
+      	yes: function(){
+      		var num=$('#num').val();
+      		if(num==''){
+      			layer.msg('请输入数量');return false;
+      		}
+      		var kjid = $("#kjid").val();
+      		if(kjid==''){
+      			layer.msg('请选择机器人');return false;
+      		}
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/sengsongManlai")}',
+				data:{'id':id,num:num,kjid:kjid},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function close_shop(id){
+  	layer.open({
+      	content: '您确认要关闭商家吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/close_shop")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function shiming_ok(id){
+  	layer.open({
+      	content: '您确认要开启实名不验证匹配信息吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/shiming_ok_mas")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function shiming_no(id){
+  	layer.open({
+      	content: '您确认要关闭实名不验证匹配信息吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/shiming_no_mas")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function tibi_start(id){
+  	layer.open({
+      	content: '您确认要开启提币吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/tibi_start")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function tibi_no(id){
+  	layer.open({
+              content: ' <div class="row" style="width: 220px;  margin-left:7px; margin-top:10px;">'
+            +'<div class="col-sm-12">'
+            +'<div class="input-group">'
+            +'<span >请输入金额 :</span>'
+            +'<input id="firstpwd" type="text" class="form-control" placeholder="请输入金额">'
+            +'</div>'
+            +'</div>'
+           
+              +'</div>'
+        ,
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+      	    
+      	    var firstpwd = $("#firstpwd").val();
+      	  
+			$.ajax({
+				type:'post',
+				url:'{:U("User/tibi_no")}',
+				data:{'id':id,'jine':firstpwd},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function beizhu(id){
+  	layer.open({
+              content: ' <div class="row" style="width: 820px;  margin-left:7px; margin-top:10px;">'
+            +'<div class="col-sm-12">'
+            +'<div class="input-group">'
+            +'<input id="firstpwd" type="text" class="form-control" style="width:200px" placeholder="请输入">'
+            +'</div>'
+            +'</div>'
+              +'</div>'
+        ,
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+      	    
+      	    var firstpwd = $("#firstpwd").val();
+      	  
+			$.ajax({
+				type:'post',
+				url:'{:U("User/beizhu")}',
+				data:{'id':id,'reamrk':firstpwd},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function tixian_shop(id){
+    layer.open({
+      	content: '您确认要禁止提现吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/tixian_shop")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function tuandui_start(id){
+  	layer.open({
+      	content: '您确认要开启团队奖吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/tuandui_start")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function tuandui_no(id){
+  	layer.open({
+      	content: '您确认要禁止团队奖吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/tuandui_no")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+function kjfhong_start(id){
+  	layer.open({
+      	content: '您确认要开启矿机分红吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/kjfhong_start")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function kjfhong_no(id){
+  	layer.open({
+      	content: '您确认要禁止矿机分红吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/kjfhong_no")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+function showid(id){
+	$.ajax({
+		type:'post',
+		url:'{:U("User/address")}',
+		data:{'id':id},
+		cache:false,
+		dataType:'json',
+		success:function(data){
+			if (data.status == 1) {
+				if(data['coin_arr']){
+					//var address_mas='';
+		              console.log(data);
+						$('#trc20').html(data['coin_arr']['usdt_trc20']);
+						$('.uti2').attr('data-clipboard-text',data['coin_arr']['usdt_trc20']);
+						$('#erc20').html(data['coin_arr']['usdt_erc20']);
+						$('.erc202').attr('data-clipboard-text',data['coin_arr']['usdt_erc20']);
+						$('#bank').html(data['coin_arr']['bankinfo']);
+						$('.bank2').attr('data-clipboard-text',data['coin_arr']['bankinfo']);
+					
+					//$('.address_mas').html(address_mas);
+				}
+				$('.user_tan').show();
+			}
+		}
+	});
+}
+$('.qx').click(function () {
+	$('.user_tan').hide();
+});
+var btn = document.getElementsByClassName('rec_fu');
+var clipboard = new Clipboard(btn);
+clipboard.on('success', function(e) {
+	document.querySelector(".prompt_box").style.display = "block";
+	setTimeout(function() {
+		document.querySelector(".prompt_box").style.display = "none";
+	}, 2000);
+});
+clipboard.on('error', function(e) {
+	console.log(e);
+});
+function jiedong_10fenzhong(id){
+  	layer.open({
+      	content: '您确认要删除吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/jiedong_10fenzhong")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function nu(obj){
+    obj.value = obj.value.replace(/[^\d.]/g,""); //清除"数字"和"."以外的字符
+    obj.value = obj.value.replace(/^\./g,""); //验证第一个字符是数字
+    obj.value = obj.value.replace(/\.{2,}/g,"."); //只保留第一个, 清除多余的
+    obj.value = obj.value.replace(".","$#$").replace(/\./g,"").replace("$#$",".");
+    obj.value = obj.value.replace(/^(\-)*(\d+)\.().*$/,'$1$2.$3'); //只能输入两个小数  几个\d保留几位小数
+      
+}
+function ze(num){
+	  	var nu = $(num).val();
+		$('.tiaozhuan').attr('href','/Admin/User/index.html?&p='+nu+'.html')
+	}
+
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+	$(".page > div").children("a").each(function(){
+		var ahref = $(this).attr('href');
+		var ahrefarr = ahref.split("/");
+		var ahlength = ahrefarr.length;
+		var newhref = '';
+		for(var i=0;i<ahlength;i++){
+			if(i<3 && i>0){
+				newhref += "/"+ahrefarr[i];
+			}
+			if(i==3){
+				newhref += "/"+ahrefarr[i]+".html?";
+			}
+			if(i>=4 && i%2==0){
+				newhref += "&"+ahrefarr[i]+"="+ahrefarr[i+1];
+			}
+		}
+		$(this).attr("href",newhref);
+	});
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/index')}");
+	</script>
+</block>

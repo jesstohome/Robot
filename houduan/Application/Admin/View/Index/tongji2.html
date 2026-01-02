@@ -1,0 +1,66 @@
+<include file="Public:header"/>
+<link href="__PUBLIC__/Admin/index_css/style.css" rel="stylesheet">
+<link href="__PUBLIC__/Admin/index_js/morris.js-0.4.3/morris.css" rel="stylesheet">
+<script src="__PUBLIC__/Admin/index_js/morris.js-0.4.3/morris.min.js" type="text/javascript"></script>
+<script src="__PUBLIC__/Admin/index_js/morris.js-0.4.3/raphael-min.js" type="text/javascript"></script>
+<div id="main-content" style="height:800px;">
+    <div id="top-alert" class="fixed alert alert-error" style="display: none;">
+        <button class="close fixed" style="margin-top: 4px;">&times;</button>
+        <div class="alert-content">警告内容</div>
+    </div>
+    
+     <div class="cf">
+            <div class="search-form fr cf">
+                <div class="sleft">
+                    
+                </div>
+            </div>
+        </div>
+    <div class="data-table table-striped">
+			
+			
+				<table class="">
+				<thead>
+					<tr>
+						<th class="">用户名</th>
+						<th class="">手机号</th>
+						<th class="">邀请码</th>
+						<th class="">推荐人手机</th>
+						<th class="">推荐邀请码</th>
+						<th class="">注册时间</th>
+					
+					</tr>
+				</thead>
+				<tbody>
+					<notempty name="data2">
+						<volist name="data2" id="vo">
+							<tr>
+								
+								<td>{$vo['username']}</td>
+								<td>{$vo['mobile']}</td>
+								<td>{$vo['invit']}</td>
+								<td>{$vo['tj_mobile']}</td>
+								<td>{$vo['tj_intvit']}</td>
+								<td>{$vo.addtime|date='Y-m-d H:i:s',###} </td>
+							</tr>
+						</volist>
+					<else/>
+						<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+					</notempty>
+				</tbody>
+			</table>
+   
+</div>
+<include file="Public:footer"/>
+<block name="script">
+    <script type="text/javascript" charset="utf-8">
+        //导航高亮
+        highlight_subnav("{:U('Index/tongji')}");
+        $('.sf-mstbc').click(function(){
+        	$('.mstbc-tan').show();
+        })
+        $('.mstbc-tan-button span').click(function(){
+        	$('.mstbc-tan').hide();
+        })
+    </script>
+</block>

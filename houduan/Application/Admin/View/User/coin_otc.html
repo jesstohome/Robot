@@ -1,0 +1,138 @@
+<include file="Public:header"/>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">财产管理</span>
+		</div>
+		<div class="main-title-h" style="line-height:18px;">
+			<volist name="coinlist" id="v">
+              <?php if($v['title']!='人民币'){ $djmc=$v['name'].'d'; ?>
+              <?php if($v['title']==''){ echo $v['js_yw'];}else{ echo $v['title'];} ?>:<?php $zje=M('UserCoinOtc')->where($v['name'].'>0')->sum($v['name']); echo $zje*1; ?>&nbsp;&nbsp;&nbsp;
+              <?php if($v['title']==''){ echo $v['js_yw'];}else{ echo $v['title'];} ?>冻结:<?php $zje2=M('UserCoinOtc')->where($v['name'].'d>0')->sum($v['name'].'d'); echo $zje2*1; ?>&nbsp;&nbsp;&nbsp;
+              <?php } ?>
+          </volist>
+		</div>
+		<div class="cf">
+			<div class="fl">
+			<button class="btn btn-warning" onClick="location.href='{:U('User/coin_otc')}'">初始化搜索</button>
+			</div>
+			<div class="search-form fr cf">
+				<div class="sleft">
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+
+						<!-- 账户类型 -->
+						<select style="width: 160px; float: left; margin-right: 10px;" name="coin_type" class="form-control">
+							<volist name=":C('coin')" id="v">
+                              	<?php if($v['title']!='人民币'){ $djmc=$v['name'].'d'; ?>
+								<option value="{$v['name']}" <?php if($_GET['coin_type']==$v['name']){ echo 'selected="selected"'; } ?> > {$v['title']}</option>
+                      			<option value="{$v['name']}d" <?php if($_GET['coin_type']==$djmc){ echo 'selected="selected"'; } ?> > {$v['title']}冻结</option>
+                      			<?php } ?>
+                      			
+							</volist>
+							<option value="mstbc" <?php if($_GET['coin_type']==mstbc){ echo 'selected="selected"'; } ?> >锁仓SFBC</option>
+							<option value="gbph" <?php if($_GET['coin_type']==mstbc){ echo 'selected="selected"'; } ?> >锁仓GBPH</option>
+							<option value="igsbc" <?php if($_GET['coin_type']==mstbc){ echo 'selected="selected"'; } ?> >锁仓VISABC</option>
+						</select>
+						<select style="width: 80px; float: left; margin-right: 10px;" name="coin_type_val" class="form-control">
+							<option value="sum" <eq name="Think.get.coin_type_val" value="sum">selected</eq> >总计</option>
+							<option value="able" <eq name="Think.get.coin_type_val" value="able">selected</eq>>可用</option>
+							<option value="disable" <eq name="Think.get.coin_type_val" value="disable">selected</eq> >冻结</option>
+						</select>
+						<!-- 账户数值范围 -->
+						<input type="text" name="num_start" class="search-input form-control" value="{$Think.get.num_start}" placeholder="数目起" style="width: 100px; float: left; margin-right: 2px;">
+						<b style="float: left; margin-right: 2px;">-</b>
+						<input type="text" name="num_stop" class="search-input form-control" value="{$Think.get.num_stop}" placeholder="数目至" style="width: 100px; float: left; margin-right: 10px;">
+						<select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+							<option value="username" <eq name="Think.get.field" value="username">selected</eq> >UID</option>
+							
+							<option value="email" <eq name="Think.get.field" value="email">selected</eq> >邮箱</option>
+							<option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq> >手机号</option>
+						</select>
+						<input type="text" name="name" class="search-input form-control  " value="{$Think.get.name}" placeholder="请输入查询内容" style="">
+						<a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+				<tr>
+					<th class="row-selected row-selected"><input class="check-all" type="checkbox"/></th>
+					<th class="">ID</th>
+					<th class="">账号</th>
+					<th class="">手机号</th>
+					<th class="">操作</th>
+					<volist name="coinlist" id="v">
+                      	<?php if($v['title']!='人民币'){ ?>
+						<th class=""><?php if($v['title']==''){ echo $v['js_yw'];}else{ echo $v['title'];} ?></th>
+                      	<?php } ?>
+					</volist>
+					<th>锁仓SFBC</th>
+					
+					<th>锁仓VISABC</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td><input class="ids" type="checkbox" name="id[]" value="{$vo.id}"/></td>
+							<td>{$vo.id}</td>
+							<td>{$vo['username']}</td>
+							<td>{$vo.mobile}</td>
+							<td><a href="{:U('User/coinotcFreeze?id='.$vo['id'])}" class="btn btn-primary btn-xs">冻结</a> 
+                              <!--<a href="{:U('User/coinotcEdit?id='.$vo['id'])}" class="btn btn-primary btn-xs">编辑</a>--></td>
+							<volist name="coinlist" id="v">
+                              	<?php if($v['title']!='人民币'){ ?>
+								<td>可用{$vo[$v['name']] * 1}<br>冻结
+									<php>echo $vo[$v['name'].'d'] * 1;</php>
+									<br> 总计
+									<php>echo $vo[$v['name'].'d'] * 1 + $vo[$v['name']] * 1;</php>
+									<br>
+									<a href="{:U('User/coinotcLog?coinname='.$v['name'].'&userid='.$vo['userid'])}">财产统计</a>
+								</td>
+                              	<?php } ?>
+							</volist>
+							<td>{$vo['mstbc_sc']*1}</td>
+							
+							<td>{$vo['igsbc_sc']*1}</td>
+						</tr>
+					</volist>
+					<else/>
+					<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+				</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/otc_coin')}");
+	</script>
+</block>

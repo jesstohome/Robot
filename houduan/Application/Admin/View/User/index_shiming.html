@@ -1,0 +1,150 @@
+<include file="Public:header"/>
+	<style>
+		.main{overflow: auto;min-height: 740px;}
+		.btn-success {color: #ffffff;background-color: #5688CD;}
+		.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+		.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+		.table-striped tbody .zhengcc{color:#22C6AB;}
+		.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+		.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+		.main {padding-top: 0px;}
+	</style>
+<div id="main-content" style="width:100%">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<style>
+		.main{overflow: auto;min-height: 740px;}
+	</style>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">国码</span>
+		    	<a class="btn btn-success" style="width: 94px;padding-left:9px;font-size: 12px;" href="{:U('User/index_shiming_mas')}">
+				<img style="width: 16px;margin-bottom: 3px;margin-right: 4px;" src="/Public/Admin/images/resihes.png"/>新增
+			</a>
+		</div>
+		<div class="cf">
+			<div class="fl">
+				<!--<button class="btn ajax-post btn-info" url="{:U('User/shenhe',array('type'=>'shenhe'))}" target-form="ids">审 核</button>-->
+			</div>
+			<div class="search-form fr cf">
+			
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<form id="form" action="{:U('User/shimingExcel')}" method="post" class="form-horizontal">
+				<table class="">
+					<thead>
+					<tr>
+					
+						<th>国码</th>
+						<th class="">名称</th>
+						
+						<th class="">操作</th>
+					</tr>
+					</thead>
+					<tbody>
+					<notempty name="list">
+						<volist name="list" id="vo">
+							<tr>
+							
+								<td>{$vo.code}</td>
+								<td>{$vo.desc}</td>
+								
+								<td>
+								
+								        <a href="/User/index_shiming_mas?id={$vo.id}">编辑</a>
+										<img onclick="shenhe_no({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="删除" src="/Public/Admin/images/end.png"/>
+									
+								
+								</td>
+                              </tr>
+						</volist>
+						<else/>
+						<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+					</notempty>
+					</tbody>
+				</table>
+			</form>
+			<div class="page">
+					<div style="float:left;">{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+	
+function shenhe_no(id){
+  	layer.open({
+      	content: '您确认要删除吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+
+			$.ajax({
+				type:'post',
+				url:'{:U("User/shiming_no")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function shenhe_ok(id){
+  	layer.open({
+      	content: '您确认要审核吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("User/shiming_ok")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+function showImg(url){
+	var img = "<img src='" + url + "' />";  
+	layer.open({
+		type:1,
+		title:false,
+		loseBtn:0,
+		area:['auto','auto'],
+		area: [img.width + 'px', '650px'],  
+		/*skin: 'layui-layer-nobg', //没有背景色*/
+		shadeClose: true,
+		content:img
+	}); 
+}
+
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/index_shiming')}");
+	</script>
+</block>

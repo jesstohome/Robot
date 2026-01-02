@@ -1,0 +1,113 @@
+<include file="Public:header"/>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">IEO账户</span>
+		</div>
+		<div class="main-title-h" style="line-height:18px;">
+			EURO:{$all['euro']*1}&nbsp;&nbsp;&nbsp;
+          	€EUR:{$all['feur']*1}&nbsp;&nbsp;&nbsp;
+          	EUR:{$all['eur']*1}&nbsp;&nbsp;&nbsp;
+          	<!--FUSD:{$all['fusd']*1}&nbsp;&nbsp;&nbsp;
+          	BUSD:{$all['busd']*1}&nbsp;&nbsp;&nbsp;-->
+          	
+		</div>
+		<div class="cf">
+			<div class="fl">
+			<button class="btn btn-warning" onClick="location.href='{:U('User/coin_otc')}'">初始化搜索</button>
+			</div>
+			<div class="search-form fr cf">
+				<div class="sleft">
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+
+						<!-- 账户类型 -->
+						<select style="width: 160px; float: left; margin-right: 10px;" name="coin_type" class="form-control">
+							<option value="euro" <empty name="Think.get.field">selected</empty>>EURO</option>
+							<option value="feur" <eq name="Think.get.coin_type" value="feur">selected</eq> >€EUR</option>
+							<option value="eur" <eq name="Think.get.coin_type" value="eur">selected</eq> >EUR</option>
+							<option value="fusd" <eq name="Think.get.coin_type" value="fusd">selected</eq> >FUSD</option>
+							<option value="busd" <eq name="Think.get.coin_type" value="busd">selected</eq> >BUSD</option>
+						</select>
+						<!-- 账户数值范围 -->
+						<input type="text" name="num_start" class="search-input form-control" value="{$Think.get.num_start}" placeholder="数目起" style="width: 100px; float: left; margin-right: 2px;">
+						<b style="float: left; margin-right: 2px;">-</b>
+						<input type="text" name="num_stop" class="search-input form-control" value="{$Think.get.num_stop}" placeholder="数目至" style="width: 100px; float: left; margin-right: 10px;">
+						
+						<select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+							<option value="username" <eq name="Think.get.field" value="userid">selected</eq> >UID</option>
+							<option value="email" <eq name="Think.get.field" value="email">selected</eq> >邮箱</option>
+							<option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq> >手机号</option>
+						</select>
+						<input type="text" name="name" class="search-input form-control  " value="{$Think.get.name}" placeholder="请输入查询内容" style="">
+						<a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+				<tr>
+					<th class="row-selected row-selected"><input class="check-all" type="checkbox"/></th>
+					<th class="">ID</th>
+					<th class="">UID</th>
+					<th class="">手机号/邮箱</th>
+					<th class="">€EUR</th>
+					<th class="">EUR</th>
+					<th class="">EURO</th>
+					<!--<th class="">FUSD</th>
+					<th class="">BUSD</th>-->
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td><input class="ids" type="checkbox" name="id[]" value="{$vo.id}"/></td>
+							<td>{$vo.userid}</td>
+							<td>{$vo['username']}</td>
+							<td>{$vo.mobile}<br />{$vo.email}</td>
+							<td>{$vo['feur']*1}</td>
+							<td>{$vo['eur']*1}</td>
+							<td>{$vo['euro']*1}</td>
+							<!--<td>{$vo['fusd']*1}</td>
+							<td>{$vo['busd']*1}</td>-->
+						</tr>
+					</volist>
+					<else/>
+					<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+				</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/coin_ieo')}");
+	</script>
+</block>

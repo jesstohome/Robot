@@ -1,0 +1,81 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">
+				<a href="{:U('Trade/index_tongji')}">市场统计</a>
+				<select id="name-select" onchange="window.location=this.value;">
+					<volist name="shichang" id="vo">
+						<option  value="http://www.chiapro.cc/Admin/Trade/index_tongji?market={$vo['name']}" <?php if(@$_GET['market']==$vo['name']){ echo 'selected'; } ?> >{$vo['name2']}</option>
+					</volist>
+				</select>
+			</span>
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+					<tr>
+	                    <th class="">日期</th>
+	                    <th class="">市场</th>
+	                    <th class="">当日价格</th>
+	                    <th width="">当日均价</th>
+	                    <th width="">当日最高</th>
+	                    <th width="">当日成交</th>
+	                    <th width="">历史成功</th>
+	                    <th width="">涨跌幅</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+	                    <td class="">{$arr['addtime']}</td>
+	                    <td class="">{$arr['market']}</td>
+	                    <td class="">{$arr['price_day']*1}</td>
+	                    <td width="">{$arr['price_jun']*1}</td>
+	                    <td width="">{$arr['price_max']*1}</td>
+	                    <td width="">{$arr['num']*1}</td>
+	                    <td width="">{$arr['num_ls']*1}</td>
+	                    <td width="">{$arr['zhangdie']}</td>
+	                </tr>
+					<volist name="list" id="vo">
+	                <tr>
+	                    <td class="">{$vo['addtime']}</td>
+	                    <td class="">{$vo['market']}</td>
+	                    <td class="">{$vo['price_day']*1}</td>
+	                    <td width="">{$vo['price_jun']*1}</td>
+	                    <td width="">{$vo['price_max']*1}</td>
+	                    <td width="">{$vo['num']*1}</td>
+	                    <td width="">{$vo['num_ls']*1}</td>
+	                    <td width="">{$vo['zhangdie']}</td>
+	                </tr>
+	                </volist>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+          	<br />
+		</div>
+	</div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Trade/index_tongji')}");
+	</script>
+</block>

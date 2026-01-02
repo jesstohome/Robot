@@ -1,0 +1,145 @@
+<include file="Public:header"/>
+<script type="text/javascript" src="__PUBLIC__/layer/laydate/laydate.js"></script>
+<style>
+.form-horizontal .item-label {margin-right: -12px;height: 50px;line-height: 50px;font-weight: bold;float: right;width: 144px;text-align: right;margin-right: 13px;}	
+.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 24px;height: 50px;margin-top: 0;}
+.main-title-h .h1-title {font-size: 16px;font-weight: 600;margin-top: 10px;float: none;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title"><a href="{:U('Mining/kongtou')}">邀请活动</a> >></span>
+            <span class="h1-title">新增邀请活动</span>
+		</div>
+		<div class="tab-wrap">
+			<div class="tab-content">
+				<form id="form" action="{:U('Mining/yao_add')}" method="post" class="form-horizontal" enctype="multipart/form-data">
+					<div id="tab" class="tab-pane in tab">
+						<div class="form-item cf">
+							<table>
+							    <tr class="controls">
+									<td class="item-label">阶梯排序 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="sort" value="">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">名称 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="name" value="">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+							
+								<tr class="controls">
+									<td class="item-label">描叙 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="desc" value="">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+							
+								
+							
+								
+								<tr class="controls">
+									<td class="item-label">奖励 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="jiangli" value="">
+									</td>
+									<td class="item-note">USDT</td>
+								</tr>
+								
+									<tr class="controls">
+									<td class="item-label">需要人数/金额 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="need_count" value="">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+						        	<tr class="controls">
+									<td class="item-label">活动开始时间 :</td>
+									<td>
+										<input type="date" class="form-control input-10x" name="addtime" value="">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+									<tr class="controls">
+									<td class="item-label">活动结束时间 :</td>
+									<td>
+										<input type="date" class="form-control input-10x" name="endtime" value="">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+							
+							
+								<tr class="controls">
+									<td class="item-label"></td>
+									<td>
+										<div class="form-item cf">
+											<button class="ajax-post btn submit-btn" id="submit" type="submit" target-form="form-horizontal">提交</button>
+											<a class="btn btn-return" href="{$Think.server.HTTP_REFERER}">返 回</a>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</form>
+				<script type="text/javascript">
+					//提交表单
+					$('#submit').click(function () {
+						$('#form').submit();
+					});
+				</script>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+$(document).ready(function () {
+        //响应文件添加成功事件
+        $("#inputfile").change(function () {
+            //创建FormData对象
+            var data = new FormData();
+            //为FormData对象添加数据
+            $.each($('#inputfile')[0].files, function (i, file) {
+                data.append('upload_file' + i, file);
+            });
+
+            //发送数据
+            $.ajax({
+                url: '/Admin/Mining/mining_img',
+                type: 'POST',
+                data: data,
+                cache: false,
+                contentType: false, //不可缺参数
+                processData: false, //不可缺参数
+                success: function (data) {
+                    if (data) {
+                        $('#up_img').attr("src", '/Upload/mining/' + data);
+                        $('#img').val(data);
+                        $('#up_img').show();
+                    }
+                },
+                error: function () {
+                    alert('上传出错');
+                    $(".loading").hide(); //加载失败移除加载图片
+                }
+            });
+
+        });
+    });
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Mining/index')}");
+	</script>
+</block>

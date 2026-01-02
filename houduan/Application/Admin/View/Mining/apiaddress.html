@@ -1,0 +1,248 @@
+<include file="Public:header"/>
+<style>
+.main-title-h {margin-bottom: 19px;padding-bottom: 0;line-height: 8px;height: 51px;margin-top: 0;}
+.main-title-h .h1-title {font-size: 16px;font-weight: 600;margin-top: 10px;float: none;}
+.main-title-h span {line-height: 0px;height: 35px;margin: 0;padding: 0 10px;color: #34495E;background-color: transparent;font-size: 24px;}
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title"><a href="{:U('Mining/yao_add')}">添加活动</a></span>
+			
+		</div>
+		<div class="data-table table-striped">
+			<table class="">
+				<thead>
+					<tr>
+					    <th class="">活动类型</th>
+					    <th class="">阶梯排序</th>
+						<th class="">名称</th>
+						<th class="">描叙</th>
+					    
+					
+				
+						<th class="">需要人数/金额</th>
+						<th class="">奖励金额</th>
+						<th class="">活动时间</th>
+						<th class="">结束时间</th>
+					
+						<th class="">操作</th>
+					</tr>
+				</thead>
+				<tbody>
+					<notempty name="list">
+						<volist name="list" id="vo">
+							<tr>
+							    <td>{$vo.huodong}</td>
+								<td>{$vo.sort}</td>
+								<td>{$vo.name}</td>
+								<td>{$vo.desc}</td>
+								<td>{$vo.need_count}</td>
+								<td>{$vo.jiangli} usdt</td>
+								<td>{$vo['addtime'] }</td>
+								<td>{$vo['endtime'] } </td>
+								<td>
+									<a href="{:U('Mining/yao_edit?id='.$vo['id'])}" class="btn btn-primary btn-xs"><img style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="编辑" src="/Public/Admin/images/c-ic3.png"/></a>
+								
+									<img onclick="status_del({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="删除" src="/Public/Admin/images/end.png"/>
+								
+								</td>
+							</tr>
+						</volist>
+					<else/>
+						<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+					</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+          	<br />
+		</div>
+	</div>
+</div>
+<script>
+
+function status_yc(id){
+  	layer.open({
+      	content: '您确认要隐藏吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/status_yc")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function status_xs(id){
+  	layer.open({
+      	content: '您确认要显示吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/status_xs")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+function status_zengsong(id){
+  	layer.open({
+      	content: '<div style="color: #000;">您确认要赠送吗？</div><textarea class="idcardinfo" name="idcardinfo" style="font-size: 14px; color: #000; margin-top: 10px;width:  100%; border-radius: 5px;" placeholder="请输入手机号码"></textarea>',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	
+      	yes: function(){
+      		var idcardinfo=$('.idcardinfo').val();
+      		if(idcardinfo==''){
+      			layer.msg('请输入手机号码');return false;
+      		}
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/zongsong_kuangji")}',
+				data:{'id':id,idcardinfo:idcardinfo},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function status_gx(id){
+  	layer.open({
+      	content: '您确认要更新吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/status_gx")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function status_ok(id){
+  	layer.open({
+      	content: '您确认要开启吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/status_ok")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+function status_no(id){
+  	layer.open({
+      	content: '您确认要暂停吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/status_no")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+function status_del(id){
+  	layer.open({
+      	content: '您确认要删除吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Mining/delYao")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Mining/index')}");
+	</script>
+</block>

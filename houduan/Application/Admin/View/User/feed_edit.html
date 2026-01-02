@@ -1,0 +1,116 @@
+<include file="Public:header"/>
+<style>
+      .layui-table .minse{
+    	text-align: center;
+    }
+    .addimg{
+    	position: fixed;
+    	width: 100%;
+    	height: 100%;
+    	top: 0;
+    	left: 0;
+    	text-align: center;
+    	display: none;
+    	background: rgba(0,0,0,.5);
+    	z-index: 999;
+    }
+     .addimg img{
+     	width: 300px;
+     	margin: 150px 0;
+     }
+  </style>
+<script type="text/javascript" src="__PUBLIC__/layer/laydate/laydate.js"></script>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title"><a href="{:U('User/feed')}">用户反馈管理</a> &gt;&gt;</span>
+			<span class="h1-title">编辑用户</span>
+		</div>
+		<div class="tab-wrap">
+			<div class="tab-content">
+				<form id="form" action="{:U('User/feed_edit')}" method="post" class="form-horizontal">
+					<div id="tab" class="tab-pane in tab">
+						<div class="form-item cf">
+							<table>
+								<tr class="controls">
+									<td class="item-label">用户ID :</td><td>{$message.userid}</td><td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">手机号 :</td><td>{$message.mobile}</td><td class="item-note"></td>
+								</tr>
+                              	<volist name="result" id="var">
+                                <?php if($var['content']!=''){ ?>
+								<tr class="controls">
+									<td class="item-label">{$message.mobile} :</td><td>【<?php echo date("Y-m-d H:i:s",$var['create_time']); ?>】{$var.content}</td><td class="item-note"></td>
+								</tr>
+								<?php }else if($var['img']!=''){ ?>
+								<tr class="controls">
+									<td class="item-label">{$message.mobile} :</td><td>【<?php echo date("Y-m-d H:i:s",$var['create_time']); ?>】
+									<?php 
+										$img_xx=explode('|',$var['img']);
+										for($k=0;$k<count($img_xx);$k++){
+									?>
+									<img onclick="adimg(this)" src="/Upload/feed/{$img_xx[$k]}" style="width:40px;" />
+									<?php
+										}
+									?>
+									</td><td class="item-note"></td>
+								</tr>
+                                <?php }else { ?>
+								<tr class="controls">
+									<td class="item-label">回复内容 :</td><td>【<?php echo date("Y-m-d H:i:s",$var['create_time']); ?>】{$var.reply}</td><td class="item-note"></td>
+								</tr>
+                                <?php } ?>
+                                </volist>
+								<tr class="controls">
+									<td class="item-label">回复内容 :</td>
+									<td>
+                                      	<input type="hidden" class="form-control input-10x" name="id" value="{$message.id}" />
+										<input type="text" class="form-control input-10x" name="reply" value="" >
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label"></td>
+									<td>
+										<div class="form-item cf">
+											<button class="btn submit-btn ajax-post" id="submit" type="submit" target-form="form-horizontal">提交</button>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="addimg">
+	<img src="" alt="" />
+</div>
+<script type="text/javascript">
+function adimg(zj){
+	
+	$('.addimg').children('img').attr('src',$(zj).attr('src'));
+	$('.addimg').show();
+}
+$('.addimg').click(function(){
+	$('.addimg').hide()
+})
+	//提交表单
+	$('#submit').click(function () {
+		$('#form').submit();
+	});
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/feed')}");
+	</script>
+</block>

@@ -1,0 +1,151 @@
+<include file="Public:header"/>
+<script type="text/javascript" src="__PUBLIC__/ueditor/ueditor.config.js"></script>
+<script type="text/javascript" src="__PUBLIC__/ueditor/ueditor.all.js"></script>
+<div id="main-content">
+    <div id="top-alert" class="fixed alert alert-error" style="display: none;">
+        <button class="close fixed" style="margin-top: 4px;">&times;</button>
+        <div class="alert-content">警告内容</div>
+    </div>
+    <div id="main" class="main">
+        <div class="main-title-h">
+            <span class="h1-title"></span>
+            <span class="h1-title">添加市场</span>
+        </div>
+        <div class="tab-wrap">
+            <div class="tab-content">
+                <form id="form" action="{:U('Trademarket/index_add')}" method="post" class="form-horizontal"
+                      enctype="multipart/form-data">
+                    <div id="tab" class="tab-pane in tab">
+                        <div class="form-item cf">
+                            <style type="text/css">
+                                .editable{table-layout: fixed;width: 900px;}
+                                .editable .item-note2 {padding-left: 30px;height: 50px;line-height: 20px;font-weight: bold;color: #c46200;vertical-align: middle;vertical-align: middle;}
+                            </style>
+                            <table class="editable">
+                                <tr class="controls">
+                                    <td class="item-label">买币币种 :</td>
+                                    <td>
+                                    	<select name="coin_mc">
+                                    		<volist name="coin2" id="coin_mr">
+                                    			<option value="{$coin_mr['name']}">{$coin_mr['js_yw']}</option>
+                                    		</volist>
+                                    	</select>
+                                    </td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">卖币币种 :</td>
+                                    <td>
+                                    	<select name="coin_mr">
+                                    		<volist name="coin" id="coin_mc">
+                                    			<option value="{$coin_mc['name']}">{$coin_mc['js_yw']}</option>
+                                    		</volist>
+                                    	</select>
+                                    </td>
+                                </tr>
+								<tr class="controls">
+                                    <td class="item-label">实名认证 :</td>
+                                    <td><select name="sta_sm" class="form-control">
+                                        <option value="1" <eq name="data['sta_sm']" value="1">selected</eq>>需要实名</option>
+                                        <option value="0" <eq name="data['sta_sm']" value="0">selected</eq>>不需实名</option>
+                                    </select></td>
+                                    <td class="item-note2"></td>
+                                </tr>
+								<tr class="controls">
+                                    <td class="item-label">卖币手续费 :</td>
+                                    <td><select name="sta_fee" class="form-control">
+                                        <option value="1" <eq name="data['sta_fee']" value="1">selected</eq>>开启</option>
+                                        <option value="0" <eq name="data['sta_fee']" value="0">selected</eq>>关闭</option>
+                                    </select></td>
+                                    <td class="item-note2"></td>
+                                </tr>
+								<tr class="controls">
+                                    <td class="item-label">商人挂卖单 :</td>
+                                    <td><select name="shop_sell" class="form-control">
+                                        <option value="1" <eq name="data['shop_sell']" value="1">selected</eq>>开启</option>
+                                        <option value="0" <eq name="data['shop_sell']" value="0">selected</eq>>关闭</option>
+                                    </select></td>
+                                    <td class="item-note2"></td>
+                                </tr>
+								<tr class="controls">
+                                    <td class="item-label">商人挂买单 :</td>
+                                    <td><select name="shop_buy" class="form-control">
+                                        <option value="1" <eq name="data['shop_buy']" value="1">selected</eq>>开启</option>
+                                        <option value="0" <eq name="data['shop_buy']" value="0">selected</eq>>关闭</option>
+                                    </select></td>
+                                    <td class="item-note2"></td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">交易开始时间 :</td>
+                                    <td><input type="text" class="form-control" name="time_start" value="">
+                                    </td>
+                                    <td class="item-note2">24小时制</td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">交易结束时间 :</td>
+                                    <td><input type="text" class="form-control" name="time_end" value="">
+                                    </td>
+                                    <td class="item-note2">24小时制</td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">买1枚币赠送经验值 :</td>
+                                    <td><input type="text" class="form-control" name="jyzhi_s" value="">
+                                    </td>
+                                    <td class="item-note2"></td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">卖1枚币扣经验值 :</td>
+                                    <td><input type="text" class="form-control" name="fee_emp" value="">
+                                    </td>
+                                    <td class="item-note2"></td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">最小交易价格 :</td>
+                                    <td><input type="text" class="form-control" name="price_min" value="">
+                                    </td>
+                                    <td class="item-note2"></td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">最大交易价格 :</td>
+                                    <td><input type="text" class="form-control" name="price_max" value="">
+                                    </td>
+                                    <td class="item-note2"></td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label">交易数量 :</td>
+                                    <td><input type="text" class="form-control" name="num_list" value="">
+                                    </td>
+                                    <td class="item-note2">用 | 隔开</td>
+                                </tr>
+                                <tr class="controls">
+                                    <td class="item-label"></td>
+                                    <td>
+                                        <div class="form-item cf">
+                                            <button class="btn submit-btn ajax-post" id="submit" type="submit" target-form="form-horizontal">确 定</button>
+                                            <a class="btn btn-return" href="{$Think.server.HTTP_REFERER}">返 回</a>
+                                            <notempty name="data.id"><input type="hidden" name="id" value="{$data.id}"/>
+                                            </notempty>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </div>
+                    </div>
+                </form>
+                <script type="text/javascript">
+                    //提交表单
+                    $('#submit').click(function () {
+                        $('#form').submit();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+    <script type="text/javascript" charset="utf-8">
+        //导航高亮
+        highlight_subnav("{:U('Trademarket/index')}");
+    </script>
+</block>

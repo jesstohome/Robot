@@ -1,0 +1,598 @@
+<include file="Public:header"/>
+<style>
+	.hoh td.item-label,.hoh td.item-note{
+		height:80px;line-height:80px;
+	}
+	.gezibg {
+		padding:5px;width:168px;background:url('/Public/Admin/ecshe_img/imgbg.png');
+	}
+</style>
+<style>
+	.hoh td.item-label,.hoh td.item-note{height:80px;line-height:80px;}
+	.gezibg {padding:5px;width:168px;background:url('/Public/Admin/ecshe_img/imgbg.png');}
+	.form-horizontal .controls {overflow: hidden;padding: 5px 5px 5px 0;height: initial;}
+p {
+    font-size: 14px;
+    line-height: 1.72222;
+    margin: 0 0 4px;
+}
+.form-control, .select2-search input[type="text"]{
+	    height: 43px;
+    border-radius: 4px;
+}
+.form-item .cf{
+	    clear: both;
+}
+.form-horizontal .form-item button {
+    margin-right: 30px;
+    background: clear: both;
+    background: #1BB495;
+    width: 112px;
+    height: 39px;
+
+}
+.btn {
+    color: #fff;
+    background-color: #2bb397;
+    width: 113px;
+    height: 39px;
+     line-height:28px;
+}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main" style="padding-top:30px;">
+		<div class="main-title-h">
+			<span class="h1-title">系统配置</span>
+		</div>
+		<div class="tab-wrap">
+			<div class="tab-content">
+				<form id="form" action="{:U('Config/index')}" method="post" class="form-horizontal" enctype="multipart/form-data">
+					<div id="tab" class="tab-pane in tab">
+						<div class="form-item cf">
+							<table>
+								<tr class="controls">
+									<td class="item-label">网站标题 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="web_title" value="{$data['web_title']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">图标 :</td>
+									<td>
+										<div id="addpicContainer">
+										<notempty name="data.app_logos">
+											<img id="up_img" onclick="getElementById('inputfile').click()" style="cursor:pointer;max-width:100px;" title="点击添加图片" alt="点击添加图片" src="/Upload/logo/{$data.app_logos}">
+										<else/>
+											<img id="up_img" onclick="getElementById('inputfile').click()" style="cursor:pointer;max-width:100px;" title="点击添加图片" alt="点击添加图片" src="__PUBLIC__/Admin/images/addimg.png">
+										</notempty>
+										<input type="hidden" id="img" name="app_logos" value="{$data.app_logos}">
+										<input type="file" id="inputfile" style="height:0;width:0;z-index:-1;position:absolute;left:10px;top:5px;" value=""/>
+										</div>
+									</td>
+									<td class="item-note">80px*80px</td>
+				                </tr>
+                              	<tr class="controls">
+									<td class="item-label">默认币种 :</td>
+									<td><select class="form-control input-10x" name="xnb_mr">
+										<volist name="coinlist" id="vo">
+											<option value="{$vo['name']}" <eq name="vo['name']" value="$C['xnb_mr']">selected</eq>> {$vo['js_yw']}
+											</option>
+										</volist>
+									</select> </td>
+									<td class="item-note"></td>
+								</tr>
+<!--								<tr class="controls">-->
+<!--									<td class="item-label">飞机群链接 :</td>-->
+<!--									<td>-->
+<!--										<input type="text" class="form-control input-10x" name="czkf1" value="{$data['czkf1']}">-->
+<!--									</td>-->
+<!--									<td class="item-note"></td>-->
+<!--								</tr>-->
+<!--								<tr class="controls">-->
+<!--									<td class="item-label">飞机频道链接 :</td>-->
+<!--									<td>-->
+<!--										<input type="text" class="form-control input-10x" name="czkf2" value="{$data['czkf2']}">-->
+<!--									</td>-->
+<!--									<td class="item-note"></td>-->
+<!--								</tr>-->
+<!--								<tr class="controls">-->
+<!--									<td class="item-label">飞机总客服 :</td>-->
+<!--									<td>-->
+<!--										<input type="text" class="form-control input-10x" name="yykf" value="{$data['yykf']}">-->
+<!--									</td>-->
+<!--									<td class="item-note"></td>-->
+<!--								</tr>-->
+								<tr class="controls">
+									<td class="item-label">ERC20 收款地址 :</td>
+									<td>
+									<input type="text" class="form-control input-10x" name="qb_address" value="{$data['qb_address']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">TRC20 收款地址 :</td>
+									<td>
+									<input type="text" class="form-control input-10x" name="trc20_address" value="{$data['trc20_address']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<!--	<tr class="controls">-->
+								<!--	    <td class="item-label">代付通道 :</td>-->
+								<!--	    	<td> -->
+								<!--<select style=" width: 160px; float: left; margin-right: 10px;" name="node_num" class="form-control">-->
+                                  
+        <!--                            <option value="1" <?php if($data['node_num'] == 1){ echo 'selected';} ?>>通道1</option>-->
+        <!--                            <option value="2" <?php if($data['node_num'] == 2){ echo 'selected';} ?>>通道2</option>-->
+        <!--                            <option value="6" <?php if($data['node_num'] == 6){ echo 'selected';} ?>>通道6</option>-->
+        <!--                            </td>-->
+        <!--                        </select>-->
+        <!--                	</tr>-->
+							
+							<!--	<tr class="controls">
+									<td class="item-label">币安转入更新时间 :</td>
+									<td><input type="text" class="form-control input-10x" name="api_updatetime" value="{$C['api_updatetime']*1}" /></td>
+									<td class="item-note">分钟</td>
+								</tr>-->
+								<!--<tr class="controls">-->
+								<!--	<td class="item-label">网站状态 :</td>-->
+								<!--	<td>-->
+								<!--		<select name="web_close" class="form-control  input-10x">-->
+								<!--			<option value="1" <eq name="data['web_close']" value="1">selected</eq>>正常</option>-->
+								<!--			<option value="0" <eq name="data['web_close']" value="0">selected</eq>>禁止访问</option>-->
+								<!--		</select>-->
+								<!--	</td>-->
+								<!--	<td class="item-note"></td>-->
+								<!--</tr>-->
+								<!--<tr class="controls">-->
+								<!--	<td class="item-label">禁止访问原因:</td>-->
+								<!--	<td>-->
+								<!--		<textarea name="web_close_cause" class="form-control  input-10x" style="margin-bottom:10px;">{$data['web_close_cause']}</textarea>-->
+								<!--	</td>-->
+								<!--	<td class="item-note"></td>-->
+								<!--</tr>-->
+
+
+								<!--<tr class="controls">-->
+								<!--	<td class="item-label">TiB Hour/XCH :</td>-->
+								<!--	<td>-->
+								<!--		<input type="text" class="form-control input-10x" name="xchhour_num" value="{$data['xchhour_num']}">-->
+								<!--	</td>-->
+								<!--	<td class="item-note"></td>-->
+								<!--</tr>-->
+
+								<!--<tr class="controls">-->
+								<!--	<td class="item-label">Total XCH :</td>-->
+								<!--	<td>-->
+								<!--		<input type="text" class="form-control input-10x" name="xch_total" value="{$data['xch_total']}">-->
+								<!--	</td>-->
+								<!--	<td class="item-note"></td>-->
+								<!--</tr>-->
+
+								<!--<tr class="controls">-->
+								<!--	<td class="item-label">Unique coin count :</td>-->
+								<!--	<td>-->
+								<!--		<input type="text" class="form-control input-10x" name="coin_count" value="{$data['coin_count']}">-->
+								<!--	</td>-->
+								<!--	<td class="item-note"></td>-->
+								<!--</tr>-->
+                                 <tr class="controls">
+									    <td class="item-label">bank在线支付 : </td>
+							    <td> 
+								<select style="width: 160px; float: left; margin-right: 10px;" name="auto_bank_pay" class="form-control">
+                                  
+                                    <option value="1" <?php if($data['auto_bank_pay'] == '1'){ echo 'selected';} ?>>开</option>
+                                    <option value="0" <?php if($data['auto_bank_pay'] == '0'){ echo 'selected';} ?>>关</option>
+                                   
+                                </td>
+                                </select>
+                        	    </tr>
+                        	     <tr class="controls">
+									    <td class="item-label">bank线下支付: </td>
+							    <td> 
+								<select style="width: 160px; float: left; margin-right: 10px;" name="is_xx_bank" class="form-control">
+                                  
+                                    <option value="1" <?php if($data['is_xx_bank'] == '1'){ echo 'selected';} ?>>开</option>
+                                    <option value="0" <?php if($data['is_xx_bank'] == '0'){ echo 'selected';} ?>>关</option>
+                                   
+                                </td>
+                                </select>
+                                  <tr class="controls">
+									    <td class="item-label">TRC自动充值: </td>
+							    <td> 
+								<select style="width: 160px; float: left; margin-right: 10px;" name="auto_usdt" class="form-control">
+                                  
+                                    <option value="1" <?php if($data['auto_usdt'] == '1'){ echo 'selected';} ?>>开</option>
+                                    <option value="0" <?php if($data['auto_usdt'] == '0'){ echo 'selected';} ?>>关</option>
+                                   
+                                </td>
+                                </select>
+                                   <tr class="controls">
+									    <td class="item-label">erc20手动充值: </td>
+							    <td> 
+								<select style="width: 160px; float: left; margin-right: 10px;" name="is_erc" class="form-control">
+                                  
+                                    <option value="1" <?php if($data['is_erc'] == '1'){ echo 'selected';} ?>>开</option>
+                                    <option value="0" <?php if($data['is_erc'] == '0'){ echo 'selected';} ?>>关</option>
+                                   
+                                </td>
+                                </select>
+                        	         <tr class="controls">
+									    <td class="item-label">trc20手动充值: </td>
+							    <td> 
+								<select style="width: 160px; float: left; margin-right: 10px;" name="is_trc" class="form-control">
+                                  
+                                    <option value="1" <?php if($data['is_trc'] == '1'){ echo 'selected';} ?>>开</option>
+                                    <option value="0" <?php if($data['is_trc'] == '0'){ echo 'selected';} ?>>关</option>
+                                   
+                                </td>
+                                </select>
+                                 <tr class="controls">
+									    <td class="item-label">银行卡提现: </td>
+							    <td> 
+								<select style="width: 160px; float: left; margin-right: 10px;" name="bank_tx_off" class="form-control">
+                                  
+                                    <option value="1" <?php if($data['bank_tx_off'] == '1'){ echo 'selected';} ?>>开</option>
+                                    <option value="0" <?php if($data['bank_tx_off'] == '0'){ echo 'selected';} ?>>关</option>
+                                   
+                                </td>
+                                
+                                </select>
+                                
+								 </tr>
+                        	    	<tr class="controls">
+									<td class="item-label">提现提示tip1 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tip1" value="{$data['tip1']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								 </tr>
+                        	    	<tr class="controls">
+									<td class="item-label">提现提示tip2 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tip2" value="{$data['tip2']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								 </tr>
+                        	    	<tr class="controls">
+									<td class="item-label">提现提示tip3 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tip3" value="{$data['tip3']}">
+									</td>
+									<td class="item-note">由于系统原无法保存%，不用添加%. </td>
+								</tr>
+								 </tr>
+                        	    	<tr class="controls">
+									<td class="item-label">提现提示tip4 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tip4" value="{$data['tip4']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								</tr>
+                        	    	<tr class="controls">
+									<td class="item-label">提现提示tip5 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tip5" value="{$data['tip5']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+									<tr class="controls">
+									<td class="item-label">充值tip1 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="cz_tip1" value="{$data['cz_tip1']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+									<tr class="controls">
+									<td class="item-label">充值tip2 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="cz_tip2" value="{$data['cz_tip2']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">银行卡充值提示 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="bank_xx_tip" value="{$data['bank_xx_tip']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">充值金额 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="moneylist" value="{$data['moneylist']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+									<tr class="controls">
+									<td class="item-label">每日提现次数 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tixian_count" value="{$data['tixian_count']}">
+									</td>
+									<td class="item-note"></td>
+								</tr>
+									<tr class="controls">
+									<td class="item-label">银行卡提现手续费 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tx_fee" value="{$data['tx_fee']}">
+									</td>
+									<td class="item-note">比例%</td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">TRC提现手续费 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tx_fee2" value="{$data['tx_fee2']}">
+									</td>
+									<td class="item-note">固定USDT</td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label">ERC提现手续费 :</td>
+									<td>
+										<input type="text" class="form-control input-10x" name="tx_fee3" value="{$data['tx_fee3']}">
+									</td>
+									<td class="item-note">固定USDT</td>
+								</tr>
+								<tr class="controls">
+									<td class="item-label"></td>
+									<td>
+										<div class="form-item cf">
+											<button class="btn submit-btn ajax-post" target-form="form-horizontal" id="submit" type="submit">提交</button>
+										</div>
+									</td>
+								</tr>
+
+							</table>
+						</div>
+					</div>
+				</form>
+				<script type="text/javascript">
+					//提交表单
+					$('#submit').click(function () {
+						$('#form').submit();
+					});
+				</script>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script charset="utf-8" src="__PUBLIC__/kindeditorv4/kindeditor-all-min.js"></script>
+<script charset="utf-8" src="__PUBLIC__/kindeditorv4//lang/zh-CN.js"></script>
+<script type="text/javascript">
+	/** 主LOGO上传 **/
+ $(document).ready(function () {
+        //响应文件添加成功事件
+        $("#inputfile").change(function () {
+            //创建FormData对象
+            var data = new FormData();
+            //为FormData对象添加数据
+            $.each($('#inputfile')[0].files, function (i, file) {
+                data.append('upload_file' + i, file);
+            });
+
+            //发送数据
+            $.ajax({
+                url: '/Admin/Config/coinImage2',
+                type: 'POST',
+                data: data,
+                cache: false,
+                contentType: false, //不可缺参数
+                processData: false, //不可缺参数
+                success: function (data) {
+                    if (data) {
+                        $('#up_img').attr("src", '/Upload/logo/' + data);
+                        $('#img').val(data);
+                        $('#up_img').show();
+                    }
+                },
+                error: function () {
+                    alert('上传出错');
+                    $(".loading").hide(); //加载失败移除加载图片
+                }
+            });
+
+        });
+    });
+	/** 主LOGO上传 **/
+	$(document).ready(function () {
+		//响应文件添加成功事件
+		$("#inputfile").change(function () {
+
+			if ({:APP_DEMO}) {
+				return alert('测试站暂时不能修改！');
+			}
+
+			//创建FormData对象
+			var data = new FormData();
+			//为FormData对象添加数据
+			$.each($('#inputfile')[0].files, function (i, file) {
+				data.append('upload_file' + i, file);
+			});
+
+			//发送数据
+			$.ajax({
+				url: '/Admin/Config/image',
+				type: 'POST',
+				data: data,
+				cache: false,
+				contentType: false,		//不可缺参数
+				processData: false,		//不可缺参数
+				success: function (data) {
+					if (data) {
+						$('#up_img').attr("src", '/Upload/public/' + $.trim(data));
+						$('#img').val($.trim(data));
+						$('#up_img').show();
+					}
+				},
+				error: function () {
+					alert('上传出错');
+					$(".loading").hide();	//加载失败移除加载图片
+				}
+			});
+
+		});
+	});
+
+	/** 副LOGO上传 **/
+	$(document).ready(function () {
+		//响应文件添加成功事件
+		$("#inputfile_deputy").change(function () {
+
+			if ({:APP_DEMO}) {
+				return alert('测试站暂时不能修改！');
+			}
+
+			//创建FormData对象
+			var data = new FormData();
+			//为FormData对象添加数据
+			$.each($('#inputfile_deputy')[0].files, function (i, file) {
+				data.append('upload_file' + i, file);
+			});
+
+			//发送数据
+			$.ajax({
+				url: '/Admin/Config/image',
+				type: 'POST',
+				data: data,
+				cache: false,
+				contentType: false,		//不可缺参数
+				processData: false,		//不可缺参数
+				success: function (data) {
+					if (data) {
+						$('#up_img_deputy').attr("src", '/Upload/public/' + $.trim(data));
+						$('#img_deputy').val($.trim(data));
+						$('#up_img_deputy').show();
+					}
+				},
+				error: function () {
+					alert('上传出错');
+					$(".loading").hide();	//加载失败移除加载图片
+				}
+			});
+
+		});
+	});
+
+	/** 页脚LOGO上传 **/
+	$(document).ready(function () {
+		//响应文件添加成功事件
+		$("#inputfile_footer").change(function () {
+
+			if ({:APP_DEMO}) {
+				return alert('测试站暂时不能修改！');
+			}
+
+			//创建FormData对象
+			var data = new FormData();
+			//为FormData对象添加数据
+			$.each($('#inputfile_footer')[0].files, function (i, file) {
+				data.append('upload_file' + i, file);
+			});
+
+			//发送数据
+			$.ajax({
+				url: '/Admin/Config/image',
+				type: 'POST',
+				data: data,
+				cache: false,
+				contentType: false,		//不可缺参数
+				processData: false,		//不可缺参数
+				success: function (data) {
+					if (data) {
+						$('#up_img_footer').attr("src", '/Upload/public/' + $.trim(data));
+						$('#img_footer').val($.trim(data));
+						$('#up_img_footer').show();
+					}
+				},
+				error: function () {
+					alert('上传出错');
+					$(".loading").hide();	//加载失败移除加载图片
+				}
+			});
+
+		});
+	});
+
+	/** 帮助中心LOGO上传 **/
+	$(document).ready(function () {
+		//响应文件添加成功事件
+		$("#inputfile_help").change(function () {
+
+			if ({:APP_DEMO}) {
+				return alert('测试站暂时不能修改！');
+			}
+
+			//创建FormData对象
+			var data = new FormData();
+			//为FormData对象添加数据
+			$.each($('#inputfile_help')[0].files, function (i, file) {
+				data.append('upload_file' + i, file);
+			});
+
+			//发送数据
+			$.ajax({
+				url: '/Admin/Config/image',
+				type: 'POST',
+				data: data,
+				cache: false,
+				contentType: false,		//不可缺参数
+				processData: false,		//不可缺参数
+				success: function (data) {
+					if (data) {
+						$('#up_img_help').attr("src", '/Upload/public/' + $.trim(data));
+						$('#img_help').val($.trim(data));
+						$('#up_img_help').show();
+					}
+				},
+				error: function () {
+					alert('上传出错');
+					$(".loading").hide();	//加载失败移除加载图片
+				}
+			});
+
+		});
+	});
+</script>
+
+<script type="text/javascript">
+    // KindEditor.ready(function(K) {
+    //     window.editor = K.create('#web_reg');
+    // });
+	var editor;
+	KindEditor.ready(function (K) {
+		editor = K.create('textarea[name="web_reg"]', {
+			width: '500px',
+			height: '100px',
+			allowImageUpload: true,
+			items: [
+				'source', 'fontname', 'fontsize', '|', 'forecolor', 'hilitecolor', 'bold', 'italic', 'underline',
+				'removeformat', '|', 'justifyleft', 'justifycenter', 'justifyright', 'insertorderedlist',
+				'insertunorderedlist', '|', 'emoticons', 'link', 'fullscreen'],
+			afterBlur: function () {
+
+                editor.sync();
+			}
+		});
+		editors = K.create('textarea[name="en_web_reg"]', {
+			width: '500px',
+			height: '100px',
+			allowPreviewEmoticons: false,
+			allowImageUpload: true,
+			items: [
+				'source', 'fontname', 'fontsize', '|', 'forecolor', 'hilitecolor', 'bold', 'italic', 'underline',
+				'removeformat', '|', 'justifyleft', 'justifycenter', 'justifyright', 'insertorderedlist',
+				'insertunorderedlist', '|', 'emoticons', 'link', 'fullscreen'],
+			afterBlur: function () {
+				this.sync();
+			}
+		});
+	});
+</script>
+<include file="Public:footer"/>

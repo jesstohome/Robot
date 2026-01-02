@@ -1,0 +1,117 @@
+<include file="Public:header"/>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<style>
+		.main{overflow: auto;min-height: 740px;}
+		.btn-success {color: #ffffff;background-color: #5688CD;}
+		.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+		.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+		.table-striped tbody .zhengcc{color:#22C6AB;}
+		.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+		.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+		.main {padding-top: 0px;}
+	</style>
+	<div id="main" class="main">
+		<div class="main-title-h">
+			<span class="h1-title">财务信息</span>
+			<div style="float:right;">
+				<button style="background: #1BB495;" class="btn btn-success" url="{:U('User/financeExcel')}" target-form="ids" id="submit" type="submit">导出选中</button>
+			</div>
+		</div>
+		<div class="cf">
+			<div class="search-form fr cf">
+				<div class="sleft">
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+						<select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+							<option value="userid" <eq name="Think.get.field" value="userid">selected</eq> >用户ID</option>
+							<option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq> >手机号</option>
+						</select>
+						<input type="text" name="name" class="search-input form-control  " value="{$Think.get.name}" placeholder="请输入查询内容" style="">
+						<a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+			<form id="form" action="{:U('User/financeExcel')}" method="post" class="form-horizontal">
+				<table class="">
+					<thead>
+					<tr>
+						<th class="row-selected row-selected"><input class="check-all" type="checkbox"/></th>
+						<th class="">用户ID</th>
+						<th class="">介质</th>
+						<th class="">银行名称</th>
+						<th class="">姓名</th>
+						<th class="">卡号</th>
+						<th class="">其他</th>
+						<th class="">添加时间</th>
+						<th class="">修改时间</th>
+						<th class="">操作</th>
+					</tr>
+					</thead>
+					<tbody>
+					<notempty name="list">
+						<volist name="list" id="vo">
+							<tr>
+								<td><input class="ids" type="checkbox" name="id[]" value="{$vo.id}"/></td>
+								<td>{$vo.userid}</td>
+								<td>{$vo['yh_mobile']}</td>
+								<td>{$vo['bank']}</td>
+								<td>{$vo['name']}</td>
+								<td>{$vo['bankcard']}</td>
+								<td>{$vo['remark']}</td>
+								<td>{$vo['addtime']|addtime}</td>
+								<td>{$vo['endtime']|addtime}</td>
+								<td>
+									<a href="{:U('User/finance_edit?id='.$vo['id'])}" class="btn-xs" >
+										<img style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="编辑" src="/Public/Admin/images/c-ic3.png"/>
+									</a>|
+									<a href="{:U('User/finance_delbank?id='.$vo['id'])}" class="btn-xs" >
+									    删除
+									 </a>
+								</td>
+							</tr>
+						</volist>
+						<else/>
+						<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+					</notempty>
+					</tbody>
+				</table>
+			</finance>
+			<div class="page">
+				<div>{$page}</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+//提交表单
+$('#submit').click(function () {
+	$('#form').submit();
+});
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('User/finance')}");
+	</script>
+</block>

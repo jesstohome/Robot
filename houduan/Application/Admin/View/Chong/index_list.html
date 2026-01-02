@@ -1,0 +1,152 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<script src="__PUBLIC__/Admin/js/layer/laydate/laydate.js"></script>
+<div id="main-content">
+    <div id="top-alert" class="fixed alert alert-error" style="display: none;">
+        <button class="close fixed" style="margin-top: 4px;">&times;</button>
+        <div class="alert-content">警告内容</div>
+    </div>
+    <div id="main" class="main">
+        <div class="main-title-h"><span class="h1-title">话费充值记录</span></div>
+        <div class="cf">
+            <div class="search-form fr cf">
+                <div class="sleft">
+                    <form name="formSearch" id="formSearch" method="get" name="form1" >
+                        <!-- 时间筛选 -->
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+                        <select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+                            <option value="userid" <eq name="Think.get.field" value="userid">selected</eq>>用户ID</option>
+                            <option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq>>手机号</option>
+                        </select>
+                        <input type="text" name="name" class="search-input form-control" value="{$Think.get.name}" placeholder="请输入查询内容" style="">
+                        <a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+                    </form>
+                    <script>
+                        $(function(){
+                            $('#search').click(function(){ $('#formSearch').submit(); });
+                        });
+                        $(".search-input").keyup(function(e){
+                            if(e.keyCode===13){ $("#search").click();return false; }
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+        <div class="data-table table-striped">
+            <table class="">
+                <thead>
+                <tr>
+                    <th class="">用户ID</th>
+                    <th class="">手机号</th>
+                    <th class="">充值手机号</th>
+                    <th class="">充值金额</th>
+                    <th class="">折扣</th>
+                    <th class="">OCE价格</th>
+                    <th class="">OCE数量</th>
+                    <th class="">OCE手续费</th>
+                    <th class="">OCE实际扣除</th>
+                    <th class="">状态</th>
+                    <th class="">充值时间</th>
+                    <th class="">操作管理</th>
+                </tr>
+                </thead>
+                <tbody>
+                <notempty name="list">
+                    <volist name="list" id="vo">
+                        <tr>
+                            <td>{$vo['userid']}</td>
+                            <td>{$vo['yh_mobile']}</td>
+                            <td>{$vo['mobile']}</td>
+                            <td>{$vo['money']}</td>
+                            <td><?php echo $vo['discount']*10; ?> 折</td>
+                            <td>{$vo['price']}</td>
+                            <td>{$vo['num']}</td>
+                            <td>{$vo['fee']}</td>
+                            <td>{$vo['mum']}</td>
+                            <td>{$vo['sta_mas']}</td>
+                            <td>{$vo['time_add']}</td>
+                            <td>
+                            	<?php if($vo['status']==2){ ?>
+                            	<img onclick="shenhe_no({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="取消充值" src="/Public/Admin/images/end.png"/>
+                            	<img onclick="shenhe_ok({$vo['id']})" style="width: 22px;margin-bottom: 3px;margin-right: 4px;" title="确认到账" src="/Public/Admin/images/start.png"/>
+                            	<?php } ?>
+                            </td>
+                        </tr>
+                    </volist>
+                    <else/>
+                    <td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+                </notempty>
+                </tbody>
+            </table>
+            <div class="page">
+                <div>{$page}</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function shenhe_ok(id){
+  	layer.open({
+      	content: '您确认要确认到账吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Chong/index_ok")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+
+function shenhe_no(id){
+  	layer.open({
+      	content: '您确认要取消充值吗？',
+      	btn: ['确认', '取消'],
+      	shadeClose: false,
+      	yes: function(){
+			$.ajax({
+				type:'post',
+				url:'{:U("Chong/index_no")}',
+				data:{'id':id},
+				cache:false,
+				dataType:'json',
+				success:function(data){
+					layer.msg(data.info);
+					if (data.status == 1) {
+						window.location.reload();
+					}
+				}
+			});
+		}, no: function(){}
+	});
+}
+</script>
+<include file="Public:footer"/>
+<block name="script">
+    <script type="text/javascript" charset="utf-8">
+        //导航高亮
+        highlight_subnav("{:U('Finance/index_list')}");
+    </script>
+</block>

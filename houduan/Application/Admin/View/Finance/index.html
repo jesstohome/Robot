@@ -1,0 +1,120 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<script src="__PUBLIC__/Admin/js/layer/laydate/laydate.js"></script>
+<div id="main-content">
+    <div id="top-alert" class="fixed alert alert-error" style="display: none;">
+        <button class="close fixed" style="margin-top: 4px;">&times;</button>
+        <div class="alert-content">警告内容</div>
+    </div>
+    <div id="main" class="main">
+        <div class="main-title-h"><span class="h1-title">全部明细</span></div>
+        <div class="cf">
+            <div class="search-form fr cf">
+                <div class="sleft">
+                    <form name="formSearch" id="formSearch" method="get" name="form1" >
+                    	<!-- 时间筛选 -->
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+                        <select style=" width: 160px; float: left; margin-right: 10px;" name="coin" class="form-control">
+                            <option value="">选择币种</option>
+                            <volist name="coin" id="coin_arr">
+                            <option value="{$coin_arr['name']}" <eq name="Think.get.coin" value="$coin_arr['name']">selected</eq>>{$coin_arr['js_yw']}</option>
+                            </volist>
+                        </select>
+                        <select name="protype" style="float: left; margin-right: 10px;width: 160px;" class="form-control">
+                        	<option value="">选择类型</option>
+                        	<option value="0">官方操作</option>
+                        	<option value="1">机器人收益</option>
+                        	<!--<option value="7">领取矿机收益</option>-->
+                        	<!--<option value="11">达人手续费分红</option>-->
+                        	<!--<option value="13">话费充值</option>-->
+                        	<option value="2">经验值</option>
+                        	<option value="3">购买机器人</option>
+                        	<option value="4">做单冻结</option>
+                        	<option value="5">做单返还</option>
+                        	<!--<option value="ww_td">矿力</option>-->
+                        	<!--<option value="30">开启商家</option>-->
+                        	<!--<option value="31">关闭商家</option>-->
+                        </select>
+                        <select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+                            <option value="userid" <eq name="Think.get.field" value="userid">selected</eq>>用户ID</option>
+                            <option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq>>手机号</option>
+                            <option value="username" <eq name="Think.get.field" value="username">selected</eq>>用户名称</option>
+                        </select>
+                        <input type="text" name="name" class="search-input form-control" value="{$Think.get.name}" placeholder="请输入查询内容" style="">
+                        <a class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+                    </form>
+                    <script>
+                        $(function(){
+                            $('#search').click(function(){ $('#formSearch').submit(); });
+                        });
+                        $(".search-input").keyup(function(e){
+                            if(e.keyCode===13){ $("#search").click();return false; }
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+        <div class="data-table table-striped">
+            <table class="">
+                <thead>
+                <tr>
+                    <th class="">ID</th>
+                    <th class="">用户ID</th>
+                    <th class="">账户类型</th>
+                    <th class="">奖励类型</th>
+                    <th class="">记录前金额</th>
+                    <th class="">记录金额</th>
+                    <th class="">记录后金额</th>
+                    <th class="">来源会员</th>
+                    <th class="">奖励时间</th>
+                </tr>
+                </thead>
+                <tbody>
+                <notempty name="list">
+                    <volist name="list" id="vo">
+                        <tr>
+                            <td>{$vo['id']}</td>
+                            <td>{$vo['userid']}</td>
+                            <td>{$vo['coinname']}</td>
+                            <td>{$vo['remark']}</td>
+                            <td>{$vo['num']*1}</td>
+                            <td>{$vo['fee']*1}</td>
+                            <td>{$vo['mum']*1}</td>
+                            <td>{$vo['czmobile']}</td>
+                            <td>{$vo['addtime']}</td>
+                        </tr>
+                    </volist>
+                    <else/>
+                    <td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+                </notempty>
+                </tbody>
+            </table>
+            <div class="page">
+                <div>{$page}指定页数 <input type="text" id="p" style="width:30px"> <button id="tppage">查询</button></div>
+            </div>
+        </div>
+    </div>
+</div>
+<include file="Public:footer"/>
+<block name="script">
+    <script type="text/javascript" charset="utf-8">
+        //导航高亮
+        highlight_subnav("{:U('Finance/index')}");
+        $("#tppage").click(function(){
+        var p = $("#p").val();
+        window.location = "/index.php/Finance/index/p/"+p;
+})
+    </script>
+</block>

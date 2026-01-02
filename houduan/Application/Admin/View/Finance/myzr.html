@@ -1,0 +1,199 @@
+<include file="Public:header"/>
+<style>
+	.main {margin-top: 20px;}
+	.main{overflow: auto;min-height: 740px;}
+	.btn-success {color: #ffffff;background-color: #5688CD;}
+	.main-title-h {margin-bottom: 12px;`padding-bottom: 0;line-height: 65px;height: 66px;border-bottom: 1px solid #f1f0f0;padding-bottom: 36px;}
+	.main-title-h:after{display:block;clear:both;content:"";visibility:hidden;height:0;}
+	.table-striped tbody .zhengcc{color:#22C6AB;}
+	.btn-xs, .btn-group-xs > .btn {padding: 0px 0px; font-size: 12px; line-height: 1.083; border-radius: 3px; background:none;}
+	.main-title-h {margin-bottom: 20px;padding-bottom: 0;line-height: 65px;height: 65px;}
+	.main {padding-top: 0px;}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<div id="main" class="main">
+		<div class="main-title-h" style="height:130px">
+			<span style="color:red;font-size:14px;">{$text}</span>
+		</div>
+		<div class="cf">
+			<div class="search-form fr cf">
+				<div class="sleft">
+					<form name="formSearch" id="formSearch" method="get" name="form1">
+						<input type="hidden" name="time_type" value="addtime" />
+						<!-- 时间筛选 -->
+						<select style=" width: 160px; float: left; margin-right: 10px;" name="status" class="form-control">
+                            <option value="">支付状态</option>
+                            <option value="1">等待审核</option>
+                            <option value="2">成功</option>
+                            <option value="3">失败</option>
+                        </select>
+                        <select style=" width: 160px; float: left; margin-right: 10px;" name="tongdao" class="form-control">
+                            <option value="">说明</option>
+                            <option value="银行卡充值">银行卡充值</option>
+                            <option value="ERC20">ERC20</option>
+                            <option value="TRC20">TRC20</option>
+                            <option value="官方充币">官方充币</option>
+                             <option value="在线充值">在线充值</option>
+                        </select>
+                         <select style=" width: 160px; float: left; margin-right: 10px;" name="field" class="form-control">
+                            <option value="userid" <eq name="Think.get.field" value="userid">selected</eq>>用户ID</option>
+                            <option value="mobile" <eq name="Think.get.field" value="mobile">selected</eq>>手机号</option>
+                            <option value="username" <eq name="Think.get.field" value="username">selected</eq>>用户名称</option>
+                            <option value="hash" <eq name="Think.get.field" value="hash">selected</eq>>交易tix</option>
+                        </select>
+                        <input type="text" name="name" class="search-input form-control" value="{$Think.get.name}" placeholder="输入内容" style="">
+                        
+						<script type="text/javascript" src="/Public/layer/laydate/laydate.js"></script>
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="starttime" value="{:I('get.starttime')}" placeholder="开始日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 10px;" name="endtime" value="{:I('get.endtime')}" placeholder="结束日期" onclick="laydate({istime: true, format: 'YYYY-MM-DD hh:mm:ss'})">
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 50px;" name="address" value="{$Think.get.address}" placeholder="充币钱包地址" >
+						<input type="text" class="form-control" style=" width: 170px; float: left; margin-right: 50px;" name="amount" value="{$Think.get.amount}" placeholder="交易金额查找" >
+						<a style="margin-left 20px;" class="sch-btn" href="javascript:;" id="search"> <i class="btn-search"></i> </a>
+					</form>
+					<script>
+						//搜索功能
+						$(function () {
+							$('#search').click(function () {
+								$('#formSearch').submit();
+							});
+						});
+						//回车搜索
+						$(".search-input").keyup(function (e) {
+							if (e.keyCode === 13) {
+								$("#search").click();
+								return false;
+							}
+						});
+					</script>
+				</div>
+			</div>
+		</div>
+		<div class="data-table table-striped">
+		   
+			<table class="">
+				<thead>
+				<tr>
+					<th class="row-selected row-selected"><input class="check-all" type="checkbox"/></th>
+					<th class="">ID</th>
+					<th class="">用户ID</th>
+					<th class="">账户</th>
+					<th class="">通道</th>
+					<th class="">用户名</th>
+					<th class="">手机号码</th>
+					<th class="">币种</th>
+					<th width="100">交易hash</th>
+					<th width="">转入时间</th>
+					<th width="">发送地址</th>
+				
+					<th width="">法币金额</th>
+					<th width="">USDT金额</th>
+					<th width="">说明</th>
+					<th width="">截图</th>
+					<th width="">状态</th>
+					<th width="">操作</th>
+				</tr>
+				</thead>
+				<tbody>
+				<notempty name="list">
+					<volist name="list" id="vo">
+						<tr>
+							<td><input class="ids" type="checkbox" name="id[]" value="{$vo.id}"/></td>
+							<td>{$vo.id}</td>
+							
+							<td><a href="/index.php/User/index?starttime=&endtime=&level_tuandui=&mobile=&id={$vo['uid']}%09&username=&invit=">{$vo.uid}</a></td>
+							<td>{$vo.text}</td>
+							<td>{$vo.tongdao}</td>
+							<td><span style="color:#0000FF">{$vo['reamrk2']}</span><br><?php echo getusername($vo['uid']); ?> <br> <span style="color:red">{$vo.reamrk}</span></td>
+							<td><?php echo getmobile($vo['uid']); ?></td>
+							<td>{$vo.coin}</td>
+							<td>{$vo.hash}</td>
+							<td>{$vo.create_time|addtime}</td>
+							<td>{$vo['from']}</td>
+						
+						    <td><?php echo getfabiamout2($vo['amount']); ?></td>
+						   
+							<td>{$vo['amount']}</td>
+							<td>{$vo['memo']}</td>
+							<td>
+							    <a href='/{$vo['img']}' target='_blank'><img src='/{$vo['img']}' width='100' height='100'></a>
+							 </td>
+							<td>
+							   <?php if($vo['status'] == 1) {?>
+							        Success
+							   <?php } elseif($vo['status'] == 2) { ?>
+							        Failed
+							   <?php } else { ?>
+							        Pending
+							   <?php }?>
+							</td>
+							<td>
+							    <?php if($vo['tongdao'] == 0) {?>
+							    <?php if(in_array($vo['status'], [1,2])) {?>
+							        ---
+							   <?php } else { ?>
+							    <a onclick="audit({$vo['id']},1)" class="btn btn-success" style="font-size:12px;padding:5px;margin-bottom: 3px;margin-right: 4px;">Approve</a>
+							    <a onclick="audit({$vo['id']},2)" class="btn btn-success" style="font-size:12px;padding:5px;margin-bottom: 3px;margin-right: 4px;">Reject</a>
+							   <?php }?>
+							   <?php } ?>
+							</td>
+						</tr>
+					</volist>
+					<else/>
+					<td colspan="12" class="text-center empty-info"><i class="glyphicon glyphicon-exclamation-sign"></i>暂无数据</td>
+				</notempty>
+				</tbody>
+			</table>
+			<div class="page">
+				<div>{$page}指定页数 <input type="text" id="p" style="width:30px"> <button id="tppage">查询</button></div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+ $("#tppage").click(function(){
+        var p = $("#p").val();
+        window.location = "/index.php/Finance/myzr/p/"+p;
+})
+    var submited = false;
+    function audit(id,type) {
+        var text = type == 1 ? "确认通过审核么" : "确认拒绝审核么";
+      	layer.open({
+          	content: text,
+          	btn: ['确认', '取消'],
+          	shadeClose: false,
+          	yes: function(){
+          	    if (!submited){
+        			$.ajax({
+        				type:'post',
+        				url:'{:U("Finance/audit")}',
+        				data:{
+        				    'id':id,
+        				    'type':type
+        				},
+        				cache:false,
+        				dataType:'json',
+        				success:function(data){
+        					layer.msg(data.info);
+        					if (data.status == 1) {
+        						window.location.reload();
+        					}
+        				}
+        			});
+          	    }else{
+          	        layer.msg("请不要重复提交");
+          	    }
+    		}, no: function(){}
+    	});
+    }
+</script>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Finance/myzr')}");
+	</script>
+</block>

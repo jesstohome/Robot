@@ -1,0 +1,255 @@
+<include file="Public:header"/>
+<link href="__PUBLIC__/Admin/index_css/style.css" rel="stylesheet">
+<link href="__PUBLIC__/Admin/index_js/morris.js-0.4.3/morris.css" rel="stylesheet">
+<script src="__PUBLIC__/Admin/index_js/morris.js-0.4.3/morris.min.js" type="text/javascript"></script>
+<script src="__PUBLIC__/Admin/index_js/morris.js-0.4.3/raphael-min.js" type="text/javascript"></script>
+<script src="/Public/js/echarts.js" type="text/javascript"></script>
+<style>
+	.btn{
+		    padding: 11px 15px;
+	}
+	.btn-success {
+    background-color: #1BB495;
+        font-size: 13px;
+}
+.glyphicon-bold:before {
+    content: "";
+}
+.state-overview .value h1 {
+    font-weight: 300;
+    font-size: 13px;
+    color: #373B54;
+}
+.highcharts-range-selector-group,.highcharts-navigator,.highcharts-credits,.highcharts-navigator-series,.highcharts-navigator-xaxis,.highcharts-scrollbar{
+	display: none;
+}
+</style>
+<div id="main-content">
+	<div id="top-alert" class="fixed alert alert-error" style="display: none;">
+		<button class="close fixed" style="margin-top: 4px;">&times;</button>
+		<div class="alert-content">警告内容</div>
+	</div>
+	<section class="wrapper">
+		<div class="main-title-h">
+			<span class="h1-title">币种统计</span>
+			<select id="name-select" onchange="window.location=this.value;" class="navbar-btn  form-control select select-default select-sm" style="height: 41px;width: 191px;min-width: 150px;border-radius: 3px;margin-top:0;">
+				<volist name="coin_xx" id="vo">
+					<option  value="http://{$dqyming}/Admin/Index/coin.html?coin={$vo['name']}" <?php if($coinname==$vo['name']){ echo 'selected'; } ?> >{$vo['js_yw']}</option>
+				</volist>
+			</select>
+			<button class="btn btn-success " onclick="chk_xin('{$coinname}');" style="margin-left: 5px;">重新初始化当前币种统计</button>
+		</div>
+		<div class="row state-overview">
+			<div class="col-lg-3 col-sm-6">
+				<section class="panel">
+					<div class="symbol all-coin-wealth">
+					<img src="__PUBLIC__/Admin/images/zu-1.png"/>
+					</div>
+					<div class="value">
+						<p>网站用户持币</p>
+					    <h1 class="count" style="font-size: 15px;">{$data['trance_num']}</h1>
+					    <div style="float: right;    margin-top: 7px;">
+						<h1 style="float:left;margin-right:15px;color:#7F7F7F;" class=" count3" style="font-size: 12px;">正常 : {$data['trance_b']*1}</h1>
+						<h1 style="float:left;color:#FF3C6B;" class=" count3" style="font-size: 12px;">冻结 : {$data['trance_s']*1}</h1>
+						</div>
+					</div>
+				</section>
+			</div>
+			<div class="col-lg-3 col-sm-6">
+				<section class="panel">
+					<div class="symbol all-coin-transe">
+					   	<img src="__PUBLIC__/Admin/images/zu-2.png"/>
+					</div>
+					<div class="value" style="padding-top: 25px;">
+						<p>服务器钱包币量</p>
+						<h1 class=" count2" style="font-size: 15px;"><?php   if(@$_GET['coin']){ echo strtoupper($_GET['coin']).':'. intval($data['coi_money']*10000000000)/10000000000; }else{ echo strtoupper($coinname).':'. intval($data['coi_money']*10000000000)/10000000000; } ?><br/> ETH: {$data['trance_mum']*1}</h1>
+					</div>
+				</section>
+			</div>
+			<div class="col-lg-3 col-sm-6">
+				<section class="panel">
+					<div class="symbol all-coin-fee">
+						<img src="__PUBLIC__/Admin/images/zu-3.png"/>
+					</div>
+					<div class="value" style="padding-top: 25px;">
+						
+						<p>转入累计赠送</p>
+						<h1 class=" count3" style="font-size: 15px;">{$data['trance_song']*1}</h1>
+					</div>
+				</section>
+			</div>
+			<div class="col-lg-3 col-sm-6">
+				<section class="panel">
+					<div class="symbol all-coin-more">
+						<img src="__PUBLIC__/Admin/images/zu-4.png"/>
+					</div>
+					<div class="value" style="padding-top: 25px;">
+					
+						<p>转出累计手续费</p>
+						<h1 class=" count4" style="font-size: 15px;">{$data['trance_fee']*1}</h1>
+					</div>
+				</section>
+			</div>
+		</div>
+		<div id="morris">
+			<div class="row">
+				<div class="col-lg-12">
+					<section class="panel">
+						<header class="panel-heading text-success">
+							网站用户持币
+						</header>
+						<div class="panel-body">
+							<div id="container" style="height: 500px;"></div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+<script>
+/*
+	$("#name-select").change(function () {
+		var coinname = $("#name-select option:selected").val();
+		window.location = '/Admin/Index/coin/coinname/' + coinname + '.html';
+	});
+*/
+
+
+	
+		var dom = document.getElementById("container");
+                          var myChart = echarts.init(dom);
+                          var app = {};
+                          option = null;
+                          app.title = '用户持币量';
+                          option = {
+    tooltip: {
+        trigger: 'axis'
+    },
+    xAxis: [{
+        type: 'category',
+        data: {$news},
+        axisLine: {
+            lineStyle: {
+                color: "#999"
+            }
+        }
+    }],
+    yAxis: [{
+        type: 'value',
+        splitNumber: 4,
+        splitLine: {
+            lineStyle: {
+                type: 'dashed',
+                color: '#DDD'
+            }
+        },
+        axisLine: {
+            show: false,
+            lineStyle: {
+                color: "#333"
+            },
+        },
+        nameTextStyle: {
+            color: "#999"
+        },
+        splitArea: {
+            show: false
+        }
+    }],
+    series: [{
+        name: '网站用户持币',
+        type: 'line',
+        data: {$news2},
+        lineStyle: {
+            normal: {
+                width: 8,
+                color: {
+                    type: 'linear',
+
+                    colorStops: [{
+                        offset: 0,
+                        color: '#A9F387' // 0% 处的颜色
+                    }, {
+                        offset: 1,
+                        color: '#48D8BF' // 100% 处的颜色
+                    }],
+                    globalCoord: false // 缺省为 false
+                },
+                shadowColor: 'rgba(72,216,191, 0.3)',
+                shadowBlur: 10,
+                shadowOffsetY: 20
+            }
+        },
+        itemStyle: {
+            normal: {
+                color: '#fff',
+                borderWidth: 10,
+                borderColor: "#A9F387"
+            }
+        },
+        smooth: true
+    }]
+};
+                          if (option && typeof option === "object") {
+                              myChart.setOption(option, true);
+                          }
+	
+
+	function chk_xin($coinname) {
+		$.get("{:U('Index/coinSet')}", {
+			coinname: $coinname,
+		}, function (data) {
+			if (data.status == 1) {
+				layer.msg(data.info, {icon: 1});
+				window.location.reload();
+			} else {
+				layer.msg(data.info, {icon: 2});
+				if (data.url) {
+					window.location = data.url;
+				}
+			}
+		}, "json");
+	}
+
+
+/*
+	var Script = function () {
+
+		//morris chart
+		$(function () {
+
+			//市场交易报表
+			Morris.Area({
+				element: 'hero-graph',
+				data: {$cztx},
+				xkey: 'date',
+				ykeys: ['num', 'mum', 'fee_buy', 'fee_sell'],
+				labels: ['持币', '钱包', '转入', '卖出'],
+				hideHover: 'auto',
+				lineWidth: 1,
+				pointSize: 5,
+				lineColors: ['#4a8bc2', '#ff6c60', '#a94442', '#afgh4e'],
+				fillOpacity: 0.5,
+				smooth: true,
+				postUnits: ' ',
+				xLabels: 'day',
+			});
+		});
+
+
+	}();
+	*/
+	
+</script>
+<div style="display:none">
+  
+
+  </div>
+<include file="Public:footer"/>
+<block name="script">
+	<script type="text/javascript" charset="utf-8">
+		//导航高亮
+		highlight_subnav("{:U('Index/coin')}");
+	</script>
+</block>
