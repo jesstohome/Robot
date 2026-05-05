@@ -67,27 +67,8 @@
 	<div class="center">
 	  <p  style="background:white;text-align:center;font-weight:bold;">{{ $t('加入我们的社群') }}:</p>
 	</div>
-	<div class="signUp">
-		 <img @click="See('https://youtu.be/gexuEJyHd9E')" src="../../assets/youtube.png" style="width:40px;height: 40px;"/>
-	       <img @click="See('https://www.facebook.com/profile.php?id=61555870555449&mibextid=ZbWKwL')" src="../../assets/fb.png" style="width:40px;height: 40px;"/>
-		    <img @click="See('https://www.instagram.com/ingsaimining')" src="../../assets/ins.png" style="width:40px;height: 40px;"/>
-			<img @click="See('https://x.com/Ingsaimining?t=ycFsFfHmgRhDjWxl26UKVA&s=09')" src="../../assets/twitter.png" style="width:40px;height: 40px;"/>
-			<!--<img @click="See('https://chat.whatsapp.com/HWVOY0fXTXOLXiKq1l8dZv')" src="../../assets/ws.png" style="width:40px;height: 40px;"/>-->
-			<img @click="See('https://t.me/ingsai_offical')" src="../../assets/tg.png" style="width:40px;height: 40px;"/><br><br><br><br><br>
-			<!--<img @click="See('https://line.me/ti/p/L_d88h7cvc')" src="../../assets/line.png" style="width:40px;height: 40px;"/>-->
-			<!--<img @click="See('https://youtu.be/gexuEJyHd9E')" src="../../assets/qa.gif" style="width:100%;"/>-->
-	   </div>
 		<div class="center" style="margin-top:40px;text-align:center;color:#666">
 		<p  style="background:#ffffff;width:100%;color:#1A1A1A">{{ $t('注册协议') }}</p></br>	
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明1') }}</p></br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明2') }}</p></br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明3') }}</p><br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明4') }}</p><br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明5') }}</p><br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明6') }}</p><br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明7') }}</p><br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明8') }}</p><br>
-		<p  style="background:#ffffff;width:100%;">{{ $t('公司说明9') }}</p>
 		</div>
   </div>
 </template>

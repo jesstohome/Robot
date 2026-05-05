@@ -8,17 +8,17 @@ import store from '../store/index'
 import router from '../router'
 // 环境的切换
 if (process.env.NODE_ENV == 'development') {
-  axios.defaults.baseURL = 'https://api.plus500ai.com/'
+  axios.defaults.baseURL = 'https://admin.robothub.shop/'
   // 测试服
   //axios.defaults.baseURL ="https://tapi.nuro.club/";
   // 托号的
   // axios.defaults.baseURL = "http://api.data168.cc/";
 } else if (process.env.NODE_ENV == 'debug') {
-  axios.defaults.baseURL = 'https://api.plus500ai.com/'
+  axios.defaults.baseURL = 'https://admin.robothub.shop/'
   //axios.defaults.baseURL ="https://tapi.nuro.club/";
   //axios.defaults.baseURL = "http://api.data168.cc/";
 } else if (process.env.NODE_ENV == 'production') {
-  axios.defaults.baseURL = 'https://api.plus500ai.com/'
+  axios.defaults.baseURL = 'https://admin.robothub.shop/'
   //axios.defaults.baseURL ="https://tapi.nuro.club/";
   // axios.defaults.baseURL = "http://api.data168.cc/";
 }

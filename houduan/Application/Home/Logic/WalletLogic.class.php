@@ -12,17 +12,17 @@ use GuzzleHttp\Client;
 
 class WalletLogic
 {
-    private static $url = "https://sapi.ztpay.org/api/v2";
-    public static $appId = "ztpayutnc3imsilrhh";
-    private static $appSecret = "9aDPvmSAqclf8R1U6NS4kn8fKOTP4zkF";
-    private static $eth_address = '0xd4b6f4c9af70c3287979228c34ec9c880847f608';
-    private static $bit_address = '1MWmB3QHVEd7Qm3WCkShj4NQckGJVE4YGX';
+    private static $url = "";
+    public static $appId = "";
+    private static $appSecret = "";
+    private static $eth_address = '';
+    private static $bit_address = '';
     private static $safe_pwd = "Aa123123";
     private static $charge_fee = 0.0022;
     private static $charge_fee_btc = 0.0000098;
     private static $gas = 30000;
     private static $gas_erc20 = 71000;
-    private static $mtc_address = 'TKf4aEj5pJzEJWrCSwkdzSsYmnHzJbtibM';
+    private static $mtc_address = '';
     public static function getAddress($currencyName){
         if($currencyName == 'USDT'){
             $currencyName = $currencyName.'_ERC20';

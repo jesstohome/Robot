@@ -41,16 +41,6 @@
     <div class="center">
       <p  style="background:white;text-align:center;font-weight:bold;">{{ $t('加入我们的社群') }}:</p>
     </div>
- <div class="signUp">
-	 <img @click="See('https://www.youtube.com/@Plus500Site')" src="../../assets/youtube.png" style="width:40px;height: 40px;"/>
-        <img @click="See('https://www.facebook.com/Plus500')" src="../../assets/fb.png" style="width:40px;height: 40px;"/>
-	    <img @click="See('https://www.instagram.com/plus500/')" src="../../assets/ins.png" style="width:40px;height: 40px;"/>
-		<img @click="See('https://twitter.com/plus500')" src="../../assets/twitter.png" style="width:40px;height: 40px;"/>
-		<!--<img @click="See('https://chat.whatsapp.com/HWVOY0fXTXOLXiKq1l8dZv')" src="../../assets/ws.png" style="width:40px;height: 40px;"/>-->
-		<img @click="See('https://t.me/plus500ai_global')" src="../../assets/tg.png" style="width:40px;height: 40px;"/><br><br><br><br><br>
-		<!--<img @click="See('https://line.me/ti/p/L_d88h7cvc')" src="../../assets/line.png" style="width:40px;height: 40px;"/>-->
-		<img @click="See('https://www.youtube.com/@Plus500Site')" src="../../assets/qa.gif" style="width:100%;"/>
-    </div>
 	<div class="signUp" style="margin-top:40px;">
 	  <router-link to="/register"><span  style="background:#ffffff;width:100%;">&nbsp;&nbsp;&nbsp;&nbsp;{{ $t('点击注册') }}&nbsp;&nbsp;&nbsp;&nbsp;</span></router-link>
   </div>

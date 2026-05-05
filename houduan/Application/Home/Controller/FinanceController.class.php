@@ -666,7 +666,7 @@ class FinanceController extends HomeController{
 			'appid' => self::$appId,
 			'method'=> 'get_balance',
 			'name' => "USDT_TRC20",
-			'address' => 'TKf4aEj5pJzEJWrCSwkdzSsYmnHzJbtibM', //self::$trc,
+			'address' => '', //self::$trc,
 		];
 
 		$sign = self::getSign($with_data);
